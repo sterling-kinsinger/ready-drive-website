@@ -71,7 +71,7 @@ const faqs = [
   },
   {
     q: "Is there anything to set up before an emergency?",
-    a: "Yes, one thing, and it takes five minutes. If you plan to read on a phone or tablet, install the free Kiwix app now, while you still have internet. It opens the offline encyclopedia and medical library. Computers need nothing extra. Your Day One card walks you through it.",
+    a: "Yes, one thing, and it takes five minutes. Computers and Android phones need nothing extra: everything runs straight from the drive. On an iPhone or iPad, install the free Kiwix and Organic Maps apps now, while you still have internet. They open the offline library and maps. Your Day One card walks you through it.",
   },
   {
     q: "Which should I buy as a gift?",
@@ -351,8 +351,8 @@ export default async function HomePage({
             <div className="flex flex-col gap-2 md:max-w-[380px]">
               <span className="spec-s text-accent">Before you need it</span>
               <p className="text-[15px] leading-[1.55] text-ink-muted">
-                Reading on a phone or tablet? Install the free Kiwix app today, while you still
-                have internet.
+                Runs straight from the drive on Windows, Mac and Android. iPhone and iPad: install
+                the free Kiwix and Organic Maps apps today, while you still have internet.
               </p>
             </div>
           </div>
