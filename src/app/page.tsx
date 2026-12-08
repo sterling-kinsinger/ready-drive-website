@@ -578,7 +578,7 @@ export default async function HomePage({
             </span>
           </div>
           <div className="order-1 flex flex-col gap-6 lg:order-2">
-            <span className="spec text-accent">SD-128 · Survive Stick · $79</span>
+            <span className="spec text-accent">SD-128 · Survive Stick · $69</span>
             <h2 className="font-display text-[34px] leading-[1.1] md:text-5xl">
               Peace of mind for the people you love.
             </h2>
