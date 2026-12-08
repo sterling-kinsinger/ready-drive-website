@@ -239,7 +239,7 @@ export function RouteDemo() {
         ))}
       </ol>
       <p className="border-t border-line px-5 py-3 text-xs text-ink-subtle">
-        Preview. On phones and tablets: voice turn-by-turn using the phone&apos;s own GPS, no cell signal needed. On computers: plan and print a route. Offline routes can&apos;t see live traffic or closures.
+        Preview. On computers: plan and print a route from the maps on the drive. On phones and tablets: voice turn-by-turn using the phone&apos;s own GPS, no cell signal needed, in the free Organic Maps app. Phones can&apos;t load maps from the drive, so download your state&apos;s map in the app while you still have internet. Offline routes can&apos;t see live traffic or closures.
       </p>
     </div>
   );

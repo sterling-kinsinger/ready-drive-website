@@ -115,7 +115,7 @@ const kitContents = [
   },
   {
     title: "A tablet, loaded and ready",
-    body: "Maps, library and translator apps are installed and tested before it ships. Turn it on and read.",
+    body: "Maps, library and translator apps are installed, with maps for your state loaded, and tested before it ships. Turn it on and read.",
   },
   {
     title: "A power module for your tool batteries",
@@ -164,7 +164,7 @@ const faqs = [
   },
   {
     q: "Is there anything to set up before an emergency?",
-    a: "Yes, one thing, and it takes five minutes. Computers and Android phones need nothing extra: everything runs straight from the drive. On an iPhone or iPad, install the free Kiwix and Organic Maps apps now, while you still have internet. They open the offline library and maps. Your Day One card walks you through it.",
+    a: "Yes, if you'll use a phone or tablet, and it takes about 10 minutes. Computers need nothing extra: everything runs straight from the drive. Phones can't load maps from a USB drive, so while you still have internet, install the free Organic Maps app and download your state's map inside it. On an iPhone or iPad, also install the free Kiwix app to open the library. Your Day One card walks you through it.",
   },
   {
     q: "Which should I buy as a gift?",
@@ -494,8 +494,8 @@ export default async function HomePage({
               <span className="spec shrink-0 text-accent">Backup for your GPS</span>
               <p className="text-[15px] leading-[1.6] text-ink-muted">
                 Handheld GPS dead? Boat plotter or car screen gone dark? Your phone&apos;s own GPS
-                still works with no cell signal. Pair it with the offline maps on the drive and
-                you can still find your way home.
+                still works with no cell signal. Download your state&apos;s map to your phone ahead of
+                time and you can still find your way home.
               </p>
             </div>
           </div>
@@ -534,8 +534,10 @@ export default async function HomePage({
             <div className="flex flex-col gap-2 md:max-w-[380px]">
               <span className="spec-s text-accent">Before you need it</span>
               <p className="text-[15px] leading-[1.55] text-ink-muted">
-                Runs straight from the drive on Windows, Mac and Android. iPhone and iPad: install
-                the free Kiwix and Organic Maps apps today, while you still have internet.
+                Computers run everything straight from the drive. Phones and tablets can&apos;t
+                load maps from a USB drive, so while you still have internet, install the free
+                Organic Maps app and download your state&apos;s map. iPhone and iPad: also
+                install the free Kiwix app for the library.
               </p>
             </div>
           </div>
