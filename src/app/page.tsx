@@ -108,6 +108,25 @@ const specs = [
 
 const batteries = ["DeWalt 20V", "Milwaukee M18", "Ryobi ONE+ 18V"];
 
+const kitContents = [
+  {
+    title: "The full 1 TB Ready Drive (RD-1000)",
+    body: "The same drive we sell on its own: all 13 guides, Wikipedia with pictures, topo maps of all 50 states, the translator and the offline AI helper.",
+  },
+  {
+    title: "A tablet, loaded and ready",
+    body: "Maps, library and translator apps are installed and tested before it ships. Turn it on and read.",
+  },
+  {
+    title: "A power module for your tool batteries",
+    body: "Clips onto a DeWalt 20V, Milwaukee M18 or Ryobi ONE+ battery and charges the tablet or a phone over USB. Battery not included.",
+  },
+  {
+    title: "A 5-liter waterproof Faraday dry bag",
+    body: "One roll-top bag holds the drive, tablet and power module together, shielded and dry.",
+  },
+];
+
 const steps = [
   {
     n: "01",
@@ -200,6 +219,9 @@ export default async function HomePage({
         {/* ---------- Hero ---------- */}
         <section className="relative overflow-hidden">
           <TopoLines />
+          <span className="spec-s pointer-events-none absolute right-4 bottom-3 text-ink-subtle md:right-10 lg:right-20">
+            Topo · Upper Pack River, Idaho
+          </span>
           <div className="relative mx-auto grid max-w-[1440px] items-center gap-12 px-4 py-16 md:px-10 lg:grid-cols-[1fr_520px] lg:gap-14 lg:px-20 lg:py-[104px]">
             <div className="flex flex-col gap-7">
               <span className="spec text-accent">
@@ -528,11 +550,20 @@ export default async function HomePage({
                 Runs on the batteries already in your garage.
               </h2>
               <p className="max-w-[560px] text-lg leading-[1.6] text-ink-muted">
-                The Power Kit pairs the RD-1000 with a tablet that is loaded and ready, plus a
-                small power module that clips onto the tool batteries you already own. The drive
-                and tablet share a 5-liter waterproof Faraday dry bag. Pick your platform at
-                checkout.
+                Everything in the Ready Drive, plus a screen to read it on and a power module
+                that runs on the tool batteries you already own. Pick your platform at checkout.
               </p>
+              <div>
+                <p className="spec-s text-ink-subtle">What&apos;s in the kit</p>
+                <ul className="mt-3 grid border-t border-line">
+                  {kitContents.map((item) => (
+                    <li key={item.title} className="flex flex-col gap-1 border-b border-line py-4">
+                      <span className="font-semiwide text-lg font-extrabold">{item.title}</span>
+                      <span className="text-[15px] leading-[1.55] text-ink-muted">{item.body}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
               <div>
                 <BuyButton handle="ready-power-kit-pk-1" label="Build your Power Kit · from $649" primary />
               </div>
