@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+/*
+ * Field Grade design tokens (from the Ready Drive brand kit).
+ * Use these names in class names, e.g. bg-surface, text-ink-muted, border-line.
+ * Never type raw hex colors in components: change them here instead.
+ */
+@theme {
+  /* Graphite ground (default) */
+  --color-surface: #111315;
+  --color-surface-band: #16191c;
+  --color-surface-raised: #1a1d20;
+  --color-gunmetal: #2c3136;
+  --color-line: #262a2e;
+  --color-line-strong: #6b737a;
+  --color-ink: #e9ecee;
+  --color-ink-muted: #aab1b8;
+  --color-ink-subtle: #8d969e;
+
+  /* Cloud ground (long reading sections) */
+  --color-cloud: #e9ecee;
+  --color-cloud-band: #dde1e4;
+  --color-cloud-raised: #ffffff;
+  --color-cloud-line: #c9ced2;
+  --color-cloud-line-strong: #7a828a;
+  --color-graphite: #111315;
+  --color-graphite-muted: #555c63;
+  --color-graphite-subtle: #5d656c;
+
+  /* Signal and craft colors */
+  --color-accent: #ffb000;
+  --color-on-accent: #111315;
+  --color-accent-text-light: #8a5a00;
+  --color-canvas: #8c7550;
+  --color-canvas-stitch: #cbb68e;
+  --color-canvas-ink: #efe3c8;
+
+  --font-display: var(--font-caslon-display), Georgia, serif;
+  --font-signature: var(--font-caslon-text), Georgia, serif;
+  --font-sans: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, Menlo, monospace;
+
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 20px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  .on-cloud :focus-visible {
+    outline-color: var(--color-graphite);
+  }
+}
+
+@utility font-wide {
+  font-stretch: 125%;
+}
+@utility font-semiwide {
+  font-stretch: 112%;
+}
+/* Instrument voice: specs, model numbers, coordinates. Always uppercase. */
+@utility spec {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+@utility spec-s {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}

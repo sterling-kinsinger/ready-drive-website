@@ -1,0 +1,676 @@
+import Link from "next/link";
+
+import {
+  BuyButton,
+  DriveIllustration,
+  LogoReversed,
+  OutlineLink,
+  PrimaryLink,
+  QcTag,
+  TopoLines,
+} from "~/components/brand";
+import { RouteDemo, SearchDemo, TranslatorDemo } from "~/components/demos";
+import { products } from "~/lib/catalog";
+import { guides, reference } from "~/lib/library";
+
+/*
+ * The homepage. Each <section> below is one band of the page, top to bottom.
+ * Words follow the brand voice: a steady neighbor, calm and plain, never doom.
+ */
+
+const navLinks = [
+  { href: "#models", label: "Drives" },
+  { href: "#power-kit", label: "Power Kits" },
+  { href: "#see-it-work", label: "See It Work" },
+  { href: "#library", label: "The Library" },
+  { href: "#our-shop", label: "Our Shop" },
+];
+
+const uses = [
+  {
+    tag: "Preppers",
+    title: "The knowledge half of your preps",
+    body: "Food and water are stored. Now store the know-how: guides, manuals and references in one place.",
+    pick: "Drive with your supplies",
+  },
+  {
+    tag: "Hunters",
+    title: "Elk camp and the back forty",
+    body: "First aid, offline maps and signaling a day's hike past the last bar of signal. The full drive adds topo maps and field dressing.",
+    pick: "Stick in your pack",
+  },
+  {
+    tag: "Snowmobilers + backcountry skiers",
+    title: "Deep snow, no bars",
+    body: "Offline maps, cold-weather first aid and signaling for when a ride or a tour goes long.",
+    pick: "Stick in your pack",
+  },
+  {
+    tag: "Road trips + overlanding",
+    title: "Dead zones on the highway",
+    body: "Offline maps and directions when the car's navigation can't find a tower.",
+    pick: "Stick in the glovebox",
+  },
+  {
+    tag: "Boaters + anglers",
+    title: "Out on the water",
+    body: "Nautical charts and first aid when there's no cell service offshore.",
+    pick: "Drive on board",
+  },
+  {
+    tag: "Pilots",
+    title: "After an off-airport landing",
+    body: "Survival manuals, signaling and first aid for your survival kit. Not for flight navigation.",
+    pick: "Stick in the survival kit",
+  },
+  {
+    tag: "Cabins + homesteads",
+    title: "Where the internet never reached",
+    body: "Growing, preserving, repairs and an encyclopedia for places with no broadband.",
+    pick: "Drive on the shelf",
+  },
+  {
+    tag: "Mission trips + travel",
+    title: "Far from home",
+    body: "Translator, phrasebooks and medical reference when you don't speak the language.",
+    pick: "Stick in your carry-on",
+  },
+  {
+    tag: "Homeschool families",
+    title: "A library that never logs off",
+    body: "All of Wikipedia and 1,500 classic books, with no ads, feeds or screen-time traps.",
+    pick: "Drive at home",
+  },
+  {
+    tag: "Truckers + long hauls",
+    title: "Miles of no service",
+    body: "Maps, first aid and something good to read on the long, quiet stretches.",
+    pick: "Stick in the cab",
+  },
+];
+
+const comparison = [
+  ["Search for what's happening", "Yes, in seconds", "Only with signal", "Index only"],
+  ["Maps and directions", "Yes, all 50 states", "Only with signal", "Paper atlas"],
+  ["Translate a language", "Yes, plus Morse code", "Only with signal", "Phrasebook"],
+  ["Medical reference", "Yes, with pictures", "Only with signal", "One or two books"],
+  ["Fits in a pocket", "Yes", "Yes", "No"],
+  ["Protected from surges", "Faraday dry bag", "No", "Yes"],
+];
+
+const specs = [
+  { label: "Capacity", value: "1 TB" },
+  { label: "Connection", value: "USB-C" },
+  { label: "Protection", value: "Faraday dry bag" },
+  { label: "First 90 days", value: "Step-by-step" },
+  { label: "Quality check", value: "By hand, in Idaho" },
+];
+
+const batteries = ["DeWalt 20V", "Milwaukee M18", "Ryobi ONE+ 18V"];
+
+const steps = [
+  {
+    n: "01",
+    title: "Put it on the shelf",
+    body: "Keep the drive rolled up in its Faraday dry bag with your other supplies. It needs no charging. Once a year, plug it in for 15 minutes to keep the drive healthy.",
+  },
+  {
+    n: "02",
+    title: "Plug it in when you need it",
+    body: "Any computer, tablet or phone with a USB port opens it. No internet, no account, no subscription.",
+  },
+  {
+    n: "03",
+    title: "Open the Day One plan",
+    body: "Start with water, then work through the 90-day plan one page at a time. Every guide ends with a simple checklist.",
+  },
+];
+
+const faqs = [
+  {
+    q: "Do I need the internet to use it?",
+    a: "No. Everything is stored on the drive. If the power and the cell towers are down, it still opens on a laptop or tablet.",
+  },
+  {
+    q: "What does the Faraday dry bag do?",
+    a: "It is a waterproof roll-top bag with a metal-fabric lining that blocks outside electrical fields. It keeps out water and dust too. It helps protect the drive from a strong electrical surge, such as one from a solar storm or an EMP. Keep the drive sealed inside it when you are not using it.",
+  },
+  {
+    q: "Do I need to do anything while it sits on the shelf?",
+    a: "Yes, one small thing. Plug it in once a year for about 15 minutes and open a file or two. Like every SSD, the drive holds data best when it gets a little power now and then. Then roll it back into its dry bag. A yearly reminder date is on the Day One card.",
+  },
+  {
+    q: "Will it work with my phone?",
+    a: "Yes. Android phones and iPhone 15 or newer plug straight into the USB-C end. Older iPhones with a Lightning port need a Lightning-to-USB adapter, which you can add at checkout. For the best reading, use a laptop or tablet. The Power Kit includes a tablet that is ready to go.",
+  },
+  {
+    q: "Is there anything to set up before an emergency?",
+    a: "Yes, one thing, and it takes five minutes. Computers and Android phones need nothing extra: everything runs straight from the drive. On an iPhone or iPad, install the free Kiwix and Organic Maps apps now, while you still have internet. They open the offline library and maps. Your Day One card walks you through it.",
+  },
+  {
+    q: "Which should I buy as a gift?",
+    a: "The Ready Stick. It holds the 10 core guides and a full reference library, fits on a keychain, and makes a thoughtful gift.",
+  },
+  {
+    q: "Where is it made?",
+    a: "The drives come from major flash-memory makers. We load, test and pack every one by hand in North Idaho, and the person who packed it signs the tag.",
+  },
+];
+
+export default async function HomePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ store?: string }>;
+}) {
+  const { store } = await searchParams;
+  const storeSoon = store === "soon";
+
+  return (
+    <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-accent focus:px-3 focus:py-2 focus:text-on-accent"
+      >
+        Skip to content
+      </a>
+
+      {/* ---------- Header ---------- */}
+      <header className="border-b border-line">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-6 px-4 py-5 md:px-10 lg:px-20 lg:py-6">
+          <Link href="/" aria-label="Ready Drive home">
+            <LogoReversed className="h-7 w-auto md:h-8" />
+          </Link>
+          <nav aria-label="Main" className="hidden gap-8 text-[15px] text-ink-muted md:flex">
+            {navLinks.map((l) => (
+              <a key={l.href} href={l.href} className="hover:text-ink">
+                {l.label}
+              </a>
+            ))}
+          </nav>
+          <a
+            href="#models"
+            className="rounded-sm border-[1.5px] border-accent px-[18px] py-2.5 text-sm font-bold hover:bg-accent hover:text-on-accent"
+          >
+            Shop
+          </a>
+        </div>
+      </header>
+
+      <main id="main">
+        {/* ---------- Hero ---------- */}
+        <section className="relative overflow-hidden">
+          <TopoLines />
+          <div className="relative mx-auto grid max-w-[1440px] items-center gap-12 px-4 py-16 md:px-10 lg:grid-cols-[1fr_520px] lg:gap-14 lg:px-20 lg:py-[104px]">
+            <div className="flex flex-col gap-7">
+              <span className="spec text-accent">
+                48.47°N 116.55°W · Est. 2026 · North Idaho
+              </span>
+              <h1 className="font-display text-5xl leading-none tracking-[-.01em] md:text-7xl xl:text-[84px]">
+                Knowledge that outlasts the grid.
+              </h1>
+              <p className="max-w-[560px] text-lg leading-[1.55] text-ink-muted md:text-xl">
+                Field-tested survival knowledge on a rugged 1&nbsp;TB drive, sealed in a waterproof
+                Faraday dry bag. No internet, no cell towers, no subscription. Ready
+                whenever, wherever you need it.
+              </p>
+              <div className="mt-1.5 flex flex-wrap gap-4">
+                <PrimaryLink href="#models">Shop the RD-1000 · $349</PrimaryLink>
+                <OutlineLink href="#library">What&apos;s inside</OutlineLink>
+              </div>
+            </div>
+            <DriveIllustration />
+          </div>
+        </section>
+
+        {/* ---------- Spec bar ---------- */}
+        <section aria-label="Specifications" className="border-y border-line bg-surface-band">
+          <dl className="mx-auto grid max-w-[1440px] grid-cols-2 md:grid-cols-5">
+            {specs.map((s, i) => (
+              <div
+                key={s.label}
+                className={`flex flex-col gap-1.5 border-line px-4 py-6 md:px-8 md:py-7 ${
+                  i < specs.length - 1 ? "md:border-r" : ""
+                } ${i % 2 === 0 ? "border-r md:border-r" : ""} ${
+                  i < 4 ? "border-b md:border-b-0" : ""
+                } ${i === 4 ? "col-span-2 md:col-span-1" : ""}`}
+              >
+                <dt className="spec-s text-ink-subtle">{s.label}</dt>
+                <dd className="text-xl font-extrabold md:text-[26px]">{s.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        {/* ---------- Three models ---------- */}
+        <section id="models" className="mx-auto max-w-[1440px] scroll-mt-4 px-4 py-16 md:px-10 lg:p-20">
+          <h2 className="font-display text-[34px] leading-[1.1] md:text-5xl">
+            Three models. One library.
+          </h2>
+          {storeSoon && (
+            <p
+              role="status"
+              className="mt-6 rounded-sm border border-accent bg-surface-raised px-5 py-4 text-ink"
+            >
+              <span className="spec mr-3 text-accent">Store opens soon</span>
+              Checkout isn&apos;t live yet. Thank you for your interest. Please check back shortly.
+            </p>
+          )}
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            {products.map((p) => (
+              <article
+                key={p.model}
+                className={`flex flex-col gap-3 rounded-md bg-surface-raised p-8 ${
+                  p.recommended ? "border-[1.5px] border-accent" : "border border-line"
+                }`}
+              >
+                <span className="spec text-accent">
+                  {p.model}
+                  {p.recommended ? " · Recommended" : ""}
+                </span>
+                <h3 className="font-semiwide text-[28px] leading-tight font-extrabold">{p.name}</h3>
+                <p className="text-[15px] leading-[1.55] text-ink-muted">{p.summary}</p>
+                <span className="mt-2 text-xl font-bold">{p.price}</span>
+                <div className="mt-auto pt-4">
+                  <BuyButton
+                    handle={p.shopifyHandle}
+                    label={`Buy the ${p.model}`}
+                    primary={p.recommended}
+                  />
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* ---------- What's inside (Cloud: long reading) ---------- */}
+        <section id="library" className="on-cloud scroll-mt-4 bg-cloud text-graphite">
+          <div className="mx-auto max-w-[1440px] px-4 py-16 md:px-10 lg:px-20 lg:py-[72px]">
+            <div className="flex flex-col gap-4 md:flex-row md:items-baseline md:justify-between">
+              <h2 className="font-display text-[34px] leading-[1.1] md:text-5xl">The Library</h2>
+              <p className="spec text-graphite-muted">What&apos;s on every drive</p>
+            </div>
+            <p className="mt-6 max-w-[720px] text-lg leading-[1.6] text-graphite-muted">
+              Nobody can predict the next outage. You can decide what you&apos;ll know when it
+              comes. Every drive starts with a 90-day plan in plain English, beginning with
+              clean water on day one.
+            </p>
+
+            <div className="mt-12 grid gap-12 lg:grid-cols-2">
+              <div>
+                <p className="spec-s text-graphite-muted">
+                  The 13 guides · Tap any guide to see what&apos;s inside
+                </p>
+                <ul className="mt-4 border-t border-cloud-line">
+                  {guides.map((g) => (
+                    <li key={g.n} className="border-b border-cloud-line">
+                      <details className="group">
+                        <summary className="flex cursor-pointer list-none items-baseline gap-4 py-3.5 hover:text-graphite-muted [&::-webkit-details-marker]:hidden">
+                          <span className="spec text-accent-text-light">
+                            {String(g.n).padStart(2, "0")}
+                          </span>
+                          <span className="flex-1 font-medium">{g.title}</span>
+                          {g.fullOnly && (
+                            <span className="spec-s rounded-sm bg-graphite px-1.5 py-0.5 text-[10px] text-cloud">
+                              Full drive
+                            </span>
+                          )}
+                          <span
+                            aria-hidden="true"
+                            className="spec text-graphite-muted transition-transform group-open:rotate-45"
+                          >
+                            +
+                          </span>
+                        </summary>
+                        <div className="pb-5 pl-10 text-[15px] leading-[1.6]">
+                          <p className="text-graphite-muted">{g.summary}</p>
+                          <ul className="mt-3 list-disc space-y-1 pl-5">
+                            {g.covers.map((c) => (
+                              <li key={c}>{c}</li>
+                            ))}
+                          </ul>
+                          <p className="spec-s mt-3 text-graphite-subtle">Built from: {g.sources}</p>
+                        </div>
+                      </details>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-4 text-[15px] text-graphite-muted">
+                  Guides 1 to 10 are on every Ready Stick and Ready Drive, ready to print. Guides 11 to 13 are on the full drive.
+                </p>
+              </div>
+              <div>
+                <p className="spec-s text-graphite-muted">
+                  The reference shelf · Tap to open
+                </p>
+                <div className="mt-4 grid gap-px border border-cloud-line bg-cloud-line sm:grid-cols-2">
+                  {reference.map((r) => (
+                    <details key={r.title} className="group bg-cloud-raised p-5 sm:odd:last:col-span-2">
+                      <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                        <span className="flex items-baseline justify-between gap-3">
+                          <span className="font-bold">{r.title}</span>
+                          <span
+                            aria-hidden="true"
+                            className="spec text-graphite-muted transition-transform group-open:rotate-45"
+                          >
+                            +
+                          </span>
+                        </span>
+                        <span className="mt-1 block text-[15px] leading-[1.55] text-graphite-muted">
+                          {r.summary}
+                        </span>
+                      </summary>
+                      <div className="mt-3 text-[15px] leading-[1.55]">
+                        {r.both.length > 0 && (
+                          <>
+                            <p className="spec-s text-graphite-subtle">On every drive</p>
+                            <ul className="mt-1.5 mb-3 list-disc space-y-1 pl-5">
+                              {r.both.map((d) => (
+                                <li key={d}>{d}</li>
+                              ))}
+                            </ul>
+                          </>
+                        )}
+                        {r.fullAdds && (
+                          <>
+                            <p className="spec-s text-accent-text-light">
+                              {r.both.length > 0 ? "Full drive adds" : "Full drive only"}
+                            </p>
+                            <ul className="mt-1.5 list-disc space-y-1 pl-5">
+                              {r.fullAdds.map((d) => (
+                                <li key={d}>{d}</li>
+                              ))}
+                            </ul>
+                          </>
+                        )}
+                        {r.note && <p className="mt-3 text-graphite-muted">{r.note}</p>}
+                      </div>
+                    </details>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ---------- See it work (interactive previews) ---------- */}
+        <section id="see-it-work" className="scroll-mt-4 border-b border-line">
+          <div className="mx-auto max-w-[1440px] px-4 py-16 md:px-10 lg:p-20">
+            <div className="flex flex-col gap-4 md:flex-row md:items-baseline md:justify-between">
+              <h2 className="font-display text-[34px] leading-[1.1] md:text-5xl">
+                See it work. No signal needed.
+              </h2>
+              <p className="spec text-ink-subtle">Preview · try it</p>
+            </div>
+            <p className="mt-5 max-w-[720px] text-lg leading-[1.6] text-ink-muted">
+              Type what&apos;s happening and get plain steps, with the source to back them up.
+              Find your way when the car&apos;s navigation has no service. Talk with a neighbor
+              who speaks Spanish, or send a message in Morse code.
+            </p>
+            <div className="mt-10 grid gap-6 lg:grid-cols-3">
+              <SearchDemo />
+              <RouteDemo />
+              <TranslatorDemo />
+            </div>
+
+            <h3 className="mt-16 font-semiwide text-2xl font-extrabold">Why a drive?</h3>
+            <div className="mt-5 overflow-x-auto">
+              <table className="w-full min-w-[560px] border-collapse text-left text-[15px]">
+                <thead>
+                  <tr className="border-b border-line-strong">
+                    <th scope="col" className="spec-s py-3 pr-4 font-normal text-ink-subtle">
+                      When the grid is down
+                    </th>
+                    <th scope="col" className="spec-s py-3 pr-4 font-normal text-accent">
+                      Ready Drive
+                    </th>
+                    <th scope="col" className="spec-s py-3 pr-4 font-normal text-ink-subtle">
+                      Phone + internet
+                    </th>
+                    <th scope="col" className="spec-s py-3 font-normal text-ink-subtle">
+                      Printed books
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {comparison.map((row) => (
+                    <tr key={row[0]} className="border-b border-line">
+                      <th scope="row" className="py-3 pr-4 font-bold">
+                        {row[0]}
+                      </th>
+                      <td className="py-3 pr-4 text-ink">{row[1]}</td>
+                      <td className="py-3 pr-4 text-ink-muted">{row[2]}</td>
+                      <td className="py-3 text-ink-muted">{row[3]}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        {/* ---------- Beyond the grid: everyday uses ---------- */}
+        <section id="uses" className="scroll-mt-4 border-b border-line bg-surface-band">
+          <div className="mx-auto max-w-[1440px] px-4 py-16 md:px-10 lg:p-20">
+            <h2 className="font-display text-[34px] leading-[1.1] md:text-5xl">
+              Made for anywhere without a signal.
+            </h2>
+            <p className="mt-5 max-w-[720px] text-lg leading-[1.6] text-ink-muted">
+              You don&apos;t need a disaster to lose your signal. A lot of good country has none.
+              Keep a Ready Stick wherever you go, and a Ready Drive wherever you live.
+            </p>
+            <div className="mt-10 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
+              {uses.map((u) => (
+                <article key={u.tag} className="flex flex-col gap-2 bg-surface-raised p-6">
+                  <span className="spec-s text-accent">{u.tag}</span>
+                  <h3 className="font-semiwide text-xl leading-tight font-extrabold">{u.title}</h3>
+                  <p className="text-[15px] leading-[1.55] text-ink-muted">{u.body}</p>
+                  <span className="spec-s mt-auto pt-3 text-ink-subtle">Best pick · {u.pick}</span>
+                </article>
+              ))}
+            </div>
+            <div className="mt-6 flex flex-col gap-3 rounded-md border border-accent bg-surface-raised p-6 md:flex-row md:items-center md:gap-8 md:p-8">
+              <span className="spec shrink-0 text-accent">Backup for your GPS</span>
+              <p className="text-[15px] leading-[1.6] text-ink-muted">
+                Handheld GPS dead? Boat plotter or car screen gone dark? Your phone&apos;s own GPS
+                still works with no cell signal. Pair it with the offline maps on the drive and
+                you can still find your way home.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* ---------- How it works ---------- */}
+        <section className="mx-auto max-w-[1440px] px-4 py-16 md:px-10 lg:p-20">
+          <h2 className="font-display text-[34px] leading-[1.1] md:text-5xl">
+            Simple on purpose.
+          </h2>
+          <ol className="mt-10 grid border-t border-line md:grid-cols-3">
+            {steps.map((s, i) => (
+              <li
+                key={s.n}
+                className={`flex flex-col gap-3 border-b border-line py-8 md:border-b-0 md:py-10 ${
+                  i > 0 ? "md:border-l md:pl-8" : ""
+                } ${i < steps.length - 1 ? "md:pr-8" : ""}`}
+              >
+                <span className="spec text-accent">Step {s.n}</span>
+                <h3 className="font-semiwide text-2xl font-extrabold">{s.title}</h3>
+                <p className="leading-[1.6] text-ink-muted">{s.body}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-10 flex flex-col gap-4 rounded-md border border-line bg-surface-raised p-6 md:flex-row md:items-center md:justify-between md:p-8">
+            <div className="flex flex-col gap-2">
+              <span className="spec-s text-ink-subtle">Works with</span>
+              <p className="font-semiwide text-lg font-extrabold md:text-xl">
+                Windows · Mac · Android · iPhone 15 and newer · iPad
+              </p>
+              <p className="text-[15px] leading-[1.55] text-ink-muted">
+                Fits USB-C and regular USB ports. Older iPhones need a Lightning adapter,
+                available at checkout.
+              </p>
+            </div>
+            <div className="flex flex-col gap-2 md:max-w-[380px]">
+              <span className="spec-s text-accent">Before you need it</span>
+              <p className="text-[15px] leading-[1.55] text-ink-muted">
+                Runs straight from the drive on Windows, Mac and Android. iPhone and iPad: install
+                the free Kiwix and Organic Maps apps today, while you still have internet.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* ---------- Power Kit ---------- */}
+        <section id="power-kit" className="scroll-mt-4 border-y border-line bg-surface-band">
+          <div className="mx-auto grid max-w-[1440px] gap-12 px-4 py-16 md:px-10 lg:grid-cols-2 lg:p-20">
+            <div className="flex flex-col gap-6">
+              <span className="spec text-accent">PK-1 · Power Kit</span>
+              <h2 className="font-display text-[34px] leading-[1.1] md:text-5xl">
+                Runs on the batteries already in your garage.
+              </h2>
+              <p className="max-w-[560px] text-lg leading-[1.6] text-ink-muted">
+                The Power Kit pairs the RD-1000 with a tablet that is loaded and ready, plus a
+                small power module that clips onto the tool batteries you already own. The drive
+                and tablet share a 5-liter waterproof Faraday dry bag. Pick your platform at
+                checkout.
+              </p>
+              <div>
+                <BuyButton handle="ready-power-kit-pk-1" label="Build your Power Kit · from $649" primary />
+              </div>
+            </div>
+            <div className="flex flex-col justify-center">
+              <p className="spec-s text-ink-subtle">Choose your battery platform</p>
+              <ul className="mt-4 grid border-t border-line">
+                {batteries.map((b) => (
+                  <li
+                    key={b}
+                    className="flex items-center justify-between border-b border-line py-5"
+                  >
+                    <span className="font-semiwide text-xl font-extrabold">{b}</span>
+                    <span className="spec text-ink-subtle">Supported</span>
+                  </li>
+                ))}
+                <li className="flex items-center justify-between border-b border-line py-5 text-ink-subtle">
+                  <span className="font-semiwide text-xl font-extrabold">More platforms</span>
+                  <span className="spec">Coming</span>
+                </li>
+              </ul>
+              <p className="mt-4 text-sm text-ink-subtle">
+                Brand names belong to their owners. Ready Drive is not affiliated with any tool
+                maker.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* ---------- Gift (Ready Stick) ---------- */}
+        <section className="mx-auto grid max-w-[1440px] items-center gap-12 px-4 py-16 md:px-10 lg:grid-cols-[1fr_1fr] lg:p-20">
+          <div className="relative order-2 flex min-h-[280px] items-center justify-center rounded-md border border-line bg-surface-raised lg:order-1">
+            {/* Placeholder drawing of the keychain stick until photos exist */}
+            <div className="flex items-center gap-0">
+              <div className="h-16 w-44 rounded-l-[14px] rounded-r-md border-[6px] border-gunmetal bg-[#1d2024] px-4 py-2.5">
+                <p className="font-wide text-[11px] font-extrabold tracking-[.08em]">READY DRIVE</p>
+                <p className="spec-s mt-1.5 text-[9px] text-ink-subtle">RD-128 · 128 GB</p>
+              </div>
+              <div className="h-8 w-7 rounded-r-sm bg-[#8d969e]" />
+            </div>
+            <span className="spec-s absolute top-3 right-4 text-[10px] text-[#5d656c]">
+              Illustration · replace with photo
+            </span>
+          </div>
+          <div className="order-1 flex flex-col gap-6 lg:order-2">
+            <span className="spec text-accent">RD-128 · Ready Stick · $69</span>
+            <h2 className="font-display text-[34px] leading-[1.1] md:text-5xl">
+              Peace of mind for the people you love.
+            </h2>
+            <p className="max-w-[560px] text-lg leading-[1.6] text-ink-muted">
+              A whole offline library on a keychain drive: 10 core guides, all of Wikipedia, maps
+              of all 50 states and a translator, in a water-resistant Faraday pouch. A thoughtful gift for parents, grown
+              kids or the sibling who lives three states away. Every Stick comes with a Day One
+              card.
+            </p>
+            <div>
+              <BuyButton handle="ready-stick-rd-128" label="Give a Ready Stick" />
+            </div>
+          </div>
+        </section>
+
+        {/* ---------- Our shop / origin ---------- */}
+        <section id="our-shop" className="relative scroll-mt-4 overflow-hidden border-t border-line">
+          <div className="relative mx-auto grid max-w-[1440px] gap-12 px-4 py-16 md:px-10 lg:grid-cols-[1fr_420px] lg:p-20">
+            <div className="flex flex-col gap-6">
+              <span className="spec text-accent">Our shop · North Idaho</span>
+              <h2 className="font-display text-[34px] leading-[1.1] md:text-5xl">
+                Loaded, tested and packed in North Idaho.
+              </h2>
+              <p className="max-w-[640px] text-lg leading-[1.6] text-ink-muted">
+                We&apos;re a small, Idaho-owned shop. Every drive is loaded with the library,
+                tested, sealed in its dry bag and signed by the person who packed it.
+                If something isn&apos;t right, you can reach a real person here.
+              </p>
+            </div>
+            <div className="flex items-center justify-center lg:justify-end">
+              <div className="flex items-center gap-5 rounded-md bg-canvas p-8">
+                <span className="spec border-[1.5px] border-cloud px-3.5 py-2.5 leading-[1.6] text-cloud">
+                  RD-1000
+                  <br />
+                  Lot 001 · QC pass
+                  <br />
+                  North Idaho
+                </span>
+                <QcTag />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ---------- FAQ (Cloud) ---------- */}
+        <section className="on-cloud bg-cloud text-graphite">
+          <div className="mx-auto max-w-[1440px] px-4 py-16 md:px-10 lg:px-20 lg:py-[72px]">
+            <h2 className="font-display text-[34px] leading-[1.1] md:text-5xl">Good questions.</h2>
+            <div className="mt-8 max-w-[880px] border-t border-cloud-line">
+              {faqs.map((f) => (
+                <details key={f.q} className="group border-b border-cloud-line">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-bold [&::-webkit-details-marker]:hidden">
+                    {f.q}
+                    <span
+                      aria-hidden="true"
+                      className="spec text-graphite-muted transition-transform group-open:rotate-45"
+                    >
+                      +
+                    </span>
+                  </summary>
+                  <p className="pb-6 leading-[1.6] text-graphite-muted">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {/* ---------- Footer ---------- */}
+      <footer className="border-t border-line">
+        <div className="mx-auto flex max-w-[1440px] flex-col gap-10 px-4 py-14 md:px-10 lg:flex-row lg:justify-between lg:px-20">
+          <div className="flex flex-col gap-4">
+            <LogoReversed className="h-7 w-auto self-start" />
+            <p className="max-w-[360px] text-ink-muted">
+              Knowledge that outlasts the grid. Offline survival libraries, loaded, tested and
+              packed in North Idaho.
+            </p>
+          </div>
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-16 gap-y-3 text-ink-muted">
+            {navLinks.map((l) => (
+              <a key={l.href} href={l.href} className="hover:text-ink">
+                {l.label}
+              </a>
+            ))}
+          </nav>
+        </div>
+        <div className="border-t border-line">
+          <p className="spec-s mx-auto max-w-[1440px] px-4 py-6 text-ink-subtle md:px-10 lg:px-20">
+            © 2026 Ready Drive · Idaho-owned small business
+          </p>
+        </div>
+      </footer>
+    </>
+  );
+}
