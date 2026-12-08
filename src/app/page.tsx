@@ -1,0 +1,444 @@
+import Link from "next/link";
+
+import {
+  BuyButton,
+  DriveIllustration,
+  LogoReversed,
+  OutlineLink,
+  PrimaryLink,
+  QcTag,
+  TopoLines,
+} from "~/components/brand";
+import { products } from "~/lib/catalog";
+
+/*
+ * The homepage. Each <section> below is one band of the page, top to bottom.
+ * Words follow the brand voice: a steady neighbor, calm and plain, never doom.
+ */
+
+const navLinks = [
+  { href: "#models", label: "Drives" },
+  { href: "#power-kit", label: "Power Kits" },
+  { href: "#library", label: "The Library" },
+  { href: "#our-shop", label: "Our Shop" },
+];
+
+const specs = [
+  { label: "Capacity", value: "1 TB" },
+  { label: "Connection", value: "USB-C" },
+  { label: "Protection", value: "Faraday pouch" },
+  { label: "First 90 days", value: "Step-by-step" },
+  { label: "Quality check", value: "By hand, in Idaho" },
+];
+
+const guides = [
+  "Clean water, day one",
+  "Food you can store and cook",
+  "Heat and cooking with propane",
+  "Fire starting basics",
+  "First aid at home",
+  "Sanitation and hygiene",
+  "Power, light and batteries",
+  "Protecting your family",
+  "Staying in touch",
+  "Family papers and money",
+];
+
+const reference = [
+  { title: "Offline encyclopedia", body: "Millions of articles you can search with no signal." },
+  { title: "Medical reference", body: "Plain-language health and first-aid references." },
+  { title: "Maps", body: "Street and topographic maps for when your phone has no service." },
+  { title: "Field manuals", body: "Public-domain military and government manuals on shelter, water and survival." },
+  { title: "Scripture", body: "King James, World English and Berean Standard Bibles, with a concordance." },
+  { title: "Classic books", body: "Hundreds of classics for teaching, reading aloud and keeping spirits up." },
+];
+
+const batteries = ["DeWalt 20V", "Milwaukee M18", "Ryobi ONE+ 18V"];
+
+const steps = [
+  {
+    n: "01",
+    title: "Put it on the shelf",
+    body: "Keep the drive in its shielded pouch with your other supplies. It needs no charging. Plug it in once a year to check that all is well.",
+  },
+  {
+    n: "02",
+    title: "Plug it in when you need it",
+    body: "Any laptop or tablet with a USB port opens it. No internet, no app, no account, no subscription.",
+  },
+  {
+    n: "03",
+    title: "Open the Day One plan",
+    body: "Start with water, then work through the 90-day plan one page at a time. Every guide ends with a simple checklist.",
+  },
+];
+
+const faqs = [
+  {
+    q: "Do I need the internet to use it?",
+    a: "No. Everything is stored on the drive. If the power and the cell towers are down, it still opens on a laptop or tablet.",
+  },
+  {
+    q: "What does the Faraday pouch do?",
+    a: "It is a shielded bag that blocks outside electrical fields. It helps protect the drive from a strong electrical surge, such as one from a solar storm or an EMP. Keep the drive sealed inside it when you are not using it.",
+  },
+  {
+    q: "Will it work with my phone?",
+    a: "Most newer phones and tablets with a USB-C port can open it. For the best reading, use a laptop or tablet. The Power Kit includes a tablet that is ready to go.",
+  },
+  {
+    q: "Which should I buy as a gift?",
+    a: "The Survive Stick. It holds the 90-day essentials, fits on a keychain, and costs less than a nice dinner out.",
+  },
+  {
+    q: "Where is it made?",
+    a: "The drives come from major flash-memory makers. We load, test and pack every one by hand in North Idaho, and the person who packed it signs the tag.",
+  },
+];
+
+export default async function HomePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ store?: string }>;
+}) {
+  const { store } = await searchParams;
+  const storeSoon = store === "soon";
+
+  return (
+    <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-accent focus:px-3 focus:py-2 focus:text-on-accent"
+      >
+        Skip to content
+      </a>
+
+      {/* ---------- Header ---------- */}
+      <header className="border-b border-line">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-6 px-4 py-5 md:px-10 lg:px-20 lg:py-6">
+          <Link href="/" aria-label="Survive Drive home">
+            <LogoReversed className="h-7 w-auto md:h-8" />
+          </Link>
+          <nav aria-label="Main" className="hidden gap-8 text-[15px] text-ink-muted md:flex">
+            {navLinks.map((l) => (
+              <a key={l.href} href={l.href} className="hover:text-ink">
+                {l.label}
+              </a>
+            ))}
+          </nav>
+          <a
+            href="#models"
+            className="rounded-sm border-[1.5px] border-accent px-[18px] py-2.5 text-sm font-bold hover:bg-accent hover:text-on-accent"
+          >
+            Shop
+          </a>
+        </div>
+      </header>
+
+      <main id="main">
+        {/* ---------- Hero ---------- */}
+        <section className="relative overflow-hidden">
+          <TopoLines />
+          <div className="relative mx-auto grid max-w-[1440px] items-center gap-12 px-4 py-16 md:px-10 lg:grid-cols-[1fr_520px] lg:gap-14 lg:px-20 lg:py-[104px]">
+            <div className="flex flex-col gap-7">
+              <span className="spec text-accent">
+                48.27°N 116.55°W · Est. 2026 · North Idaho
+              </span>
+              <h1 className="font-display text-5xl leading-none tracking-[-.01em] md:text-7xl xl:text-[84px]">
+                Knowledge that outlasts the grid.
+              </h1>
+              <p className="max-w-[560px] text-lg leading-[1.55] text-ink-muted md:text-xl">
+                Field-tested survival knowledge on a rugged 1&nbsp;TB drive, sealed in a shielded
+                waxed-canvas pouch. No internet, no cell towers, no subscription. Ready on the
+                shelf for years.
+              </p>
+              <div className="mt-1.5 flex flex-wrap gap-4">
+                <PrimaryLink href="#models">Shop the SD-1000 · $349</PrimaryLink>
+                <OutlineLink href="#library">What&apos;s inside</OutlineLink>
+              </div>
+            </div>
+            <DriveIllustration />
+          </div>
+        </section>
+
+        {/* ---------- Spec bar ---------- */}
+        <section aria-label="Specifications" className="border-y border-line bg-surface-band">
+          <dl className="mx-auto grid max-w-[1440px] grid-cols-2 md:grid-cols-5">
+            {specs.map((s, i) => (
+              <div
+                key={s.label}
+                className={`flex flex-col gap-1.5 border-line px-4 py-6 md:px-8 md:py-7 ${
+                  i < specs.length - 1 ? "md:border-r" : ""
+                } ${i % 2 === 0 ? "border-r md:border-r" : ""} ${
+                  i < 4 ? "border-b md:border-b-0" : ""
+                } ${i === 4 ? "col-span-2 md:col-span-1" : ""}`}
+              >
+                <dt className="spec-s text-ink-subtle">{s.label}</dt>
+                <dd className="text-xl font-extrabold md:text-[26px]">{s.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        {/* ---------- Three models ---------- */}
+        <section id="models" className="mx-auto max-w-[1440px] scroll-mt-4 px-4 py-16 md:px-10 lg:p-20">
+          <h2 className="font-display text-[34px] leading-[1.1] md:text-5xl">
+            Three models. One library.
+          </h2>
+          {storeSoon && (
+            <p
+              role="status"
+              className="mt-6 rounded-sm border border-accent bg-surface-raised px-5 py-4 text-ink"
+            >
+              <span className="spec mr-3 text-accent">Store opens soon</span>
+              Checkout isn&apos;t live yet. Thank you for your interest. Please check back shortly.
+            </p>
+          )}
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            {products.map((p) => (
+              <article
+                key={p.model}
+                className={`flex flex-col gap-3 rounded-md bg-surface-raised p-8 ${
+                  p.recommended ? "border-[1.5px] border-accent" : "border border-line"
+                }`}
+              >
+                <span className="spec text-accent">
+                  {p.model}
+                  {p.recommended ? " · Recommended" : ""}
+                </span>
+                <h3 className="font-semiwide text-[28px] leading-tight font-extrabold">{p.name}</h3>
+                <p className="text-[15px] leading-[1.55] text-ink-muted">{p.summary}</p>
+                <span className="mt-2 text-xl font-bold">{p.price}</span>
+                <div className="mt-auto pt-4">
+                  <BuyButton
+                    handle={p.shopifyHandle}
+                    label={`Buy the ${p.model}`}
+                    primary={p.recommended}
+                  />
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* ---------- What's inside (Cloud: long reading) ---------- */}
+        <section id="library" className="on-cloud scroll-mt-4 bg-cloud text-graphite">
+          <div className="mx-auto max-w-[1440px] px-4 py-16 md:px-10 lg:px-20 lg:py-[72px]">
+            <div className="flex flex-col gap-4 md:flex-row md:items-baseline md:justify-between">
+              <h2 className="font-display text-[34px] leading-[1.1] md:text-5xl">The Library</h2>
+              <p className="spec text-graphite-muted">What&apos;s on every drive</p>
+            </div>
+            <p className="mt-6 max-w-[720px] text-lg leading-[1.6] text-graphite-muted">
+              Nobody can predict the next outage. You can decide what you&apos;ll know when it
+              comes. Every drive starts with a 90-day plan in plain English, beginning with
+              clean water on day one.
+            </p>
+
+            <div className="mt-12 grid gap-12 lg:grid-cols-2">
+              <div>
+                <p className="spec-s text-graphite-muted">The 90-day plan · Stick and Drive</p>
+                <ol className="mt-4 grid border-t border-cloud-line sm:grid-cols-2">
+                  {guides.map((g, i) => (
+                    <li
+                      key={g}
+                      className="flex items-baseline gap-4 border-b border-cloud-line py-3.5 text-base"
+                    >
+                      <span className="spec text-accent-text-light">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      {g}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+              <div>
+                <p className="spec-s text-graphite-muted">The reference shelf · Full drive</p>
+                <dl className="mt-4 grid gap-px border border-cloud-line bg-cloud-line sm:grid-cols-2">
+                  {reference.map((r) => (
+                    <div key={r.title} className="bg-cloud-raised p-5">
+                      <dt className="font-bold">{r.title}</dt>
+                      <dd className="mt-1 text-[15px] leading-[1.55] text-graphite-muted">
+                        {r.body}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ---------- How it works ---------- */}
+        <section className="mx-auto max-w-[1440px] px-4 py-16 md:px-10 lg:p-20">
+          <h2 className="font-display text-[34px] leading-[1.1] md:text-5xl">
+            Simple on purpose.
+          </h2>
+          <ol className="mt-10 grid border-t border-line md:grid-cols-3">
+            {steps.map((s, i) => (
+              <li
+                key={s.n}
+                className={`flex flex-col gap-3 border-b border-line py-8 md:border-b-0 md:py-10 ${
+                  i > 0 ? "md:border-l md:pl-8" : ""
+                } ${i < steps.length - 1 ? "md:pr-8" : ""}`}
+              >
+                <span className="spec text-accent">Step {s.n}</span>
+                <h3 className="font-semiwide text-2xl font-extrabold">{s.title}</h3>
+                <p className="leading-[1.6] text-ink-muted">{s.body}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        {/* ---------- Power Kit ---------- */}
+        <section id="power-kit" className="scroll-mt-4 border-y border-line bg-surface-band">
+          <div className="mx-auto grid max-w-[1440px] gap-12 px-4 py-16 md:px-10 lg:grid-cols-2 lg:p-20">
+            <div className="flex flex-col gap-6">
+              <span className="spec text-accent">PK-1 · Power Kit</span>
+              <h2 className="font-display text-[34px] leading-[1.1] md:text-5xl">
+                Runs on the batteries already in your garage.
+              </h2>
+              <p className="max-w-[560px] text-lg leading-[1.6] text-ink-muted">
+                The Power Kit pairs the SD-1000 with a tablet that is loaded and ready, plus a
+                small power module that clips onto the tool batteries you already own. Pick your
+                platform at checkout.
+              </p>
+              <div>
+                <BuyButton handle="power-kit-pk-1" label="Build your Power Kit · from $649" primary />
+              </div>
+            </div>
+            <div className="flex flex-col justify-center">
+              <p className="spec-s text-ink-subtle">Choose your battery platform</p>
+              <ul className="mt-4 grid border-t border-line">
+                {batteries.map((b) => (
+                  <li
+                    key={b}
+                    className="flex items-center justify-between border-b border-line py-5"
+                  >
+                    <span className="font-semiwide text-xl font-extrabold">{b}</span>
+                    <span className="spec text-ink-subtle">Supported</span>
+                  </li>
+                ))}
+                <li className="flex items-center justify-between border-b border-line py-5 text-ink-subtle">
+                  <span className="font-semiwide text-xl font-extrabold">More platforms</span>
+                  <span className="spec">Coming</span>
+                </li>
+              </ul>
+              <p className="mt-4 text-sm text-ink-subtle">
+                Brand names belong to their owners. Survive Drive is not affiliated with any tool
+                maker.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* ---------- Gift (Survive Stick) ---------- */}
+        <section className="mx-auto grid max-w-[1440px] items-center gap-12 px-4 py-16 md:px-10 lg:grid-cols-[1fr_1fr] lg:p-20">
+          <div className="relative order-2 flex min-h-[280px] items-center justify-center rounded-md border border-line bg-surface-raised lg:order-1">
+            {/* Placeholder drawing of the keychain stick until photos exist */}
+            <div className="flex items-center gap-0">
+              <div className="h-16 w-44 rounded-l-[14px] rounded-r-md border-[6px] border-gunmetal bg-[#1d2024] px-4 py-2.5">
+                <p className="font-wide text-[11px] font-extrabold tracking-[.08em]">SURVIVE DRIVE</p>
+                <p className="spec-s mt-1.5 text-[9px] text-ink-subtle">SD-64 · 64 GB</p>
+              </div>
+              <div className="h-8 w-7 rounded-r-sm bg-[#8d969e]" />
+            </div>
+            <span className="spec-s absolute top-3 right-4 text-[10px] text-[#5d656c]">
+              Illustration · replace with photo
+            </span>
+          </div>
+          <div className="order-1 flex flex-col gap-6 lg:order-2">
+            <span className="spec text-accent">SD-64 · Survive Stick · $79</span>
+            <h2 className="font-display text-[34px] leading-[1.1] md:text-5xl">
+              Peace of mind for the people you love.
+            </h2>
+            <p className="max-w-[560px] text-lg leading-[1.6] text-ink-muted">
+              The 90-day essentials on a keychain drive. A thoughtful gift for parents, grown
+              kids or the sibling who lives three states away. Every Stick comes with a Day One
+              card.
+            </p>
+            <div>
+              <BuyButton handle="survive-stick-sd-64" label="Give a Survive Stick" />
+            </div>
+          </div>
+        </section>
+
+        {/* ---------- Our shop / origin ---------- */}
+        <section id="our-shop" className="relative scroll-mt-4 overflow-hidden border-t border-line">
+          <div className="relative mx-auto grid max-w-[1440px] gap-12 px-4 py-16 md:px-10 lg:grid-cols-[1fr_420px] lg:p-20">
+            <div className="flex flex-col gap-6">
+              <span className="spec text-accent">Our shop · North Idaho</span>
+              <h2 className="font-display text-[34px] leading-[1.1] md:text-5xl">
+                Loaded, tested and packed in North Idaho.
+              </h2>
+              <p className="max-w-[640px] text-lg leading-[1.6] text-ink-muted">
+                We&apos;re a small, Idaho-owned shop. Every drive is loaded with the library,
+                tested, sealed in its pouch and signed by the person who packed it.
+                If something isn&apos;t right, you can reach a real person here.
+              </p>
+            </div>
+            <div className="flex items-center justify-center lg:justify-end">
+              <div className="flex items-center gap-5 rounded-md bg-canvas p-8">
+                <span className="spec border-[1.5px] border-cloud px-3.5 py-2.5 leading-[1.6] text-cloud">
+                  SD-1000
+                  <br />
+                  Lot 001 · QC pass
+                  <br />
+                  North Idaho
+                </span>
+                <QcTag />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ---------- FAQ (Cloud) ---------- */}
+        <section className="on-cloud bg-cloud text-graphite">
+          <div className="mx-auto max-w-[1440px] px-4 py-16 md:px-10 lg:px-20 lg:py-[72px]">
+            <h2 className="font-display text-[34px] leading-[1.1] md:text-5xl">Good questions.</h2>
+            <div className="mt-8 max-w-[880px] border-t border-cloud-line">
+              {faqs.map((f) => (
+                <details key={f.q} className="group border-b border-cloud-line">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-bold [&::-webkit-details-marker]:hidden">
+                    {f.q}
+                    <span
+                      aria-hidden="true"
+                      className="spec text-graphite-muted transition-transform group-open:rotate-45"
+                    >
+                      +
+                    </span>
+                  </summary>
+                  <p className="pb-6 leading-[1.6] text-graphite-muted">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {/* ---------- Footer ---------- */}
+      <footer className="border-t border-line">
+        <div className="mx-auto flex max-w-[1440px] flex-col gap-10 px-4 py-14 md:px-10 lg:flex-row lg:justify-between lg:px-20">
+          <div className="flex flex-col gap-4">
+            <LogoReversed className="h-7 w-auto self-start" />
+            <p className="max-w-[360px] text-ink-muted">
+              Knowledge that outlasts the grid. Offline survival libraries, loaded, tested and
+              packed in North Idaho.
+            </p>
+          </div>
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-16 gap-y-3 text-ink-muted">
+            {navLinks.map((l) => (
+              <a key={l.href} href={l.href} className="hover:text-ink">
+                {l.label}
+              </a>
+            ))}
+          </nav>
+        </div>
+        <div className="border-t border-line">
+          <p className="spec-s mx-auto max-w-[1440px] px-4 py-6 text-ink-subtle md:px-10 lg:px-20">
+            © 2026 Survive Drive · Idaho-owned small business
+          </p>
+        </div>
+      </footer>
+    </>
+  );
+}

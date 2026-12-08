@@ -1,0 +1,44 @@
+/**
+ * The product line, as the website describes it.
+ *
+ * Shopify is the source of truth for price and stock once the store is set up.
+ * The `shopifyHandle` links each product here to the product in Shopify (the
+ * handle is the last part of a product's URL in Shopify admin).
+ * Prices below are working numbers from the pricing research: confirm before launch.
+ */
+export type Product = {
+  model: string;
+  name: string;
+  summary: string;
+  price: string;
+  shopifyHandle: string;
+  recommended?: boolean;
+};
+
+export const products: Product[] = [
+  {
+    model: "SD-64",
+    name: "Survive Stick",
+    summary:
+      "The 90-day essentials on a 64 GB keychain drive. Made to give to someone you love.",
+    price: "$79",
+    shopifyHandle: "survive-stick-sd-64",
+  },
+  {
+    model: "SD-1000",
+    name: "Survive Drive",
+    summary:
+      "The full grid-down library on a 1 TB drive, in a shielded waxed-canvas pouch.",
+    price: "$349",
+    shopifyHandle: "survive-drive-sd-1000",
+    recommended: true,
+  },
+  {
+    model: "PK-1",
+    name: "Power Kit",
+    summary:
+      "Drive, tablet and power module that runs on your DeWalt, Milwaukee or Ryobi batteries.",
+    price: "From $649",
+    shopifyHandle: "power-kit-pk-1",
+  },
+];
