@@ -149,7 +149,7 @@ const faqs = [
   },
   {
     q: "Which should I buy as a gift?",
-    a: "The Survive Stick. It holds the 10 core guides and a full reference library, fits on a keychain, and makes a thoughtful gift.",
+    a: "The Ready Stick. It holds the 10 core guides and a full reference library, fits on a keychain, and makes a thoughtful gift.",
   },
   {
     q: "Where is it made?",
@@ -177,7 +177,7 @@ export default async function HomePage({
       {/* ---------- Header ---------- */}
       <header className="border-b border-line">
         <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-6 px-4 py-5 md:px-10 lg:px-20 lg:py-6">
-          <Link href="/" aria-label="Survive Drive home">
+          <Link href="/" aria-label="Ready Drive home">
             <LogoReversed className="h-7 w-auto md:h-8" />
           </Link>
           <nav aria-label="Main" className="hidden gap-8 text-[15px] text-ink-muted md:flex">
@@ -214,7 +214,7 @@ export default async function HomePage({
                 shelf for years.
               </p>
               <div className="mt-1.5 flex flex-wrap gap-4">
-                <PrimaryLink href="#models">Shop the SD-1000 · $349</PrimaryLink>
+                <PrimaryLink href="#models">Shop the RD-1000 · $349</PrimaryLink>
                 <OutlineLink href="#library">What&apos;s inside</OutlineLink>
               </div>
             </div>
@@ -335,7 +335,7 @@ export default async function HomePage({
                   ))}
                 </ul>
                 <p className="mt-4 text-[15px] text-graphite-muted">
-                  Guides 1 to 10 are on every Survive Stick and Survive Drive, ready to print. Guides 11 to 13 are on the full drive.
+                  Guides 1 to 10 are on every Ready Stick and Ready Drive, ready to print. Guides 11 to 13 are on the full drive.
                 </p>
               </div>
               <div>
@@ -421,7 +421,7 @@ export default async function HomePage({
                       When the grid is down
                     </th>
                     <th scope="col" className="spec-s py-3 pr-4 font-normal text-accent">
-                      Survive Drive
+                      Ready Drive
                     </th>
                     <th scope="col" className="spec-s py-3 pr-4 font-normal text-ink-subtle">
                       Phone + internet
@@ -456,7 +456,7 @@ export default async function HomePage({
             </h2>
             <p className="mt-5 max-w-[720px] text-lg leading-[1.6] text-ink-muted">
               You don&apos;t need a disaster to lose your signal. A lot of good country has none.
-              Keep a Survive Stick wherever you go, and a Survive Drive wherever you live.
+              Keep a Ready Stick wherever you go, and a Ready Drive wherever you live.
             </p>
             <div className="mt-10 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
               {uses.map((u) => (
@@ -528,13 +528,13 @@ export default async function HomePage({
                 Runs on the batteries already in your garage.
               </h2>
               <p className="max-w-[560px] text-lg leading-[1.6] text-ink-muted">
-                The Power Kit pairs the SD-1000 with a tablet that is loaded and ready, plus a
+                The Power Kit pairs the RD-1000 with a tablet that is loaded and ready, plus a
                 small power module that clips onto the tool batteries you already own. The drive
                 and tablet share a 5-liter waterproof Faraday dry bag. Pick your platform at
                 checkout.
               </p>
               <div>
-                <BuyButton handle="power-kit-pk-1" label="Build your Power Kit · from $649" primary />
+                <BuyButton handle="ready-power-kit-pk-1" label="Build your Power Kit · from $649" primary />
               </div>
             </div>
             <div className="flex flex-col justify-center">
@@ -555,21 +555,21 @@ export default async function HomePage({
                 </li>
               </ul>
               <p className="mt-4 text-sm text-ink-subtle">
-                Brand names belong to their owners. Survive Drive is not affiliated with any tool
+                Brand names belong to their owners. Ready Drive is not affiliated with any tool
                 maker.
               </p>
             </div>
           </div>
         </section>
 
-        {/* ---------- Gift (Survive Stick) ---------- */}
+        {/* ---------- Gift (Ready Stick) ---------- */}
         <section className="mx-auto grid max-w-[1440px] items-center gap-12 px-4 py-16 md:px-10 lg:grid-cols-[1fr_1fr] lg:p-20">
           <div className="relative order-2 flex min-h-[280px] items-center justify-center rounded-md border border-line bg-surface-raised lg:order-1">
             {/* Placeholder drawing of the keychain stick until photos exist */}
             <div className="flex items-center gap-0">
               <div className="h-16 w-44 rounded-l-[14px] rounded-r-md border-[6px] border-gunmetal bg-[#1d2024] px-4 py-2.5">
-                <p className="font-wide text-[11px] font-extrabold tracking-[.08em]">SURVIVE DRIVE</p>
-                <p className="spec-s mt-1.5 text-[9px] text-ink-subtle">SD-128 · 128 GB</p>
+                <p className="font-wide text-[11px] font-extrabold tracking-[.08em]">READY DRIVE</p>
+                <p className="spec-s mt-1.5 text-[9px] text-ink-subtle">RD-128 · 128 GB</p>
               </div>
               <div className="h-8 w-7 rounded-r-sm bg-[#8d969e]" />
             </div>
@@ -578,7 +578,7 @@ export default async function HomePage({
             </span>
           </div>
           <div className="order-1 flex flex-col gap-6 lg:order-2">
-            <span className="spec text-accent">SD-128 · Survive Stick · $69</span>
+            <span className="spec text-accent">RD-128 · Ready Stick · $69</span>
             <h2 className="font-display text-[34px] leading-[1.1] md:text-5xl">
               Peace of mind for the people you love.
             </h2>
@@ -589,7 +589,7 @@ export default async function HomePage({
               card.
             </p>
             <div>
-              <BuyButton handle="survive-stick-sd-128" label="Give a Survive Stick" />
+              <BuyButton handle="ready-stick-rd-128" label="Give a Ready Stick" />
             </div>
           </div>
         </section>
@@ -611,7 +611,7 @@ export default async function HomePage({
             <div className="flex items-center justify-center lg:justify-end">
               <div className="flex items-center gap-5 rounded-md bg-canvas p-8">
                 <span className="spec border-[1.5px] border-cloud px-3.5 py-2.5 leading-[1.6] text-cloud">
-                  SD-1000
+                  RD-1000
                   <br />
                   Lot 001 · QC pass
                   <br />
@@ -667,7 +667,7 @@ export default async function HomePage({
         </div>
         <div className="border-t border-line">
           <p className="spec-s mx-auto max-w-[1440px] px-4 py-6 text-ink-subtle md:px-10 lg:px-20">
-            © 2026 Survive Drive · Idaho-owned small business
+            © 2026 Ready Drive · Idaho-owned small business
           </p>
         </div>
       </footer>

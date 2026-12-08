@@ -12,7 +12,7 @@ import { z } from "zod";
 export const env = createEnv({
   server: {
     NODE_ENV: z.enum(["development", "test", "production"]),
-    // e.g. "survive-drive.myshopify.com" (no https://)
+    // e.g. "ready-drive.myshopify.com" (no https://)
     SHOPIFY_STORE_DOMAIN: z.string().optional(),
     // Storefront API access token from the Shopify "Headless" sales channel.
     SHOPIFY_STOREFRONT_ACCESS_TOKEN: z.string().optional(),

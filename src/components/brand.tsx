@@ -10,9 +10,9 @@ import { buyNow } from "~/app/actions";
 export function LogoReversed({ className = "" }: { className?: string }) {
   return (
     <Image
-      src="/brand/survive-drive-logo-reversed.svg"
-      alt="Survive Drive"
-      width={508}
+      src="/brand/ready-drive-logo-reversed.svg"
+      alt="Ready Drive"
+      width={455}
       height={64}
       priority
       className={className}
@@ -56,7 +56,7 @@ export function QcTag({ className = "" }: { className?: string }) {
   );
 }
 
-/** Drawing of the SD-1000 and its Faraday dry bag. Replace with product photos. */
+/** Drawing of the RD-1000 and its Faraday dry bag. Replace with product photos. */
 export function DriveIllustration() {
   return (
     <div className="relative mx-auto aspect-[520/480] w-full max-w-[520px]">
@@ -72,13 +72,13 @@ export function DriveIllustration() {
       <div className="absolute top-[31%] right-[4%] flex h-[44%] w-[63%] flex-col justify-between rounded-[20px] border-[9px] border-gunmetal bg-[#1d2024] px-[5%] py-[4.5%] shadow-[0_40px_70px_rgba(0,0,0,.6)]">
         <div className="flex items-center justify-between">
           <span className="font-wide text-[clamp(11px,2.8vw,15px)] font-extrabold tracking-[.08em]">
-            SURVIVE DRIVE
+            READY DRIVE
           </span>
           <span className="size-2 rounded-full bg-accent shadow-[0_0_12px_rgba(255,176,0,.7)]" />
         </div>
         <div className="h-px bg-[#3a4046]" />
         <div className="spec-s flex justify-between text-ink-subtle">
-          <span>SD-1000 · 1 TB</span>
+          <span>RD-1000 · 1 TB</span>
           <span>Lot 001</span>
         </div>
       </div>

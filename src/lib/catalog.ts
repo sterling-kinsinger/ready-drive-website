@@ -17,28 +17,28 @@ export type Product = {
 
 export const products: Product[] = [
   {
-    model: "SD-128",
-    name: "Survive Stick",
+    model: "RD-128",
+    name: "Ready Stick",
     summary:
       "10 core guides, all of Wikipedia, maps of all 50 states and a translator on a 128 GB keychain drive, with a Faraday pouch. Made to give.",
     price: "$69",
-    shopifyHandle: "survive-stick-sd-128",
+    shopifyHandle: "ready-stick-rd-128",
   },
   {
-    model: "SD-1000",
-    name: "Survive Drive",
+    model: "RD-1000",
+    name: "Ready Drive",
     summary:
       "The full grid-down library on a 1 TB drive, in a waterproof Faraday dry bag.",
     price: "$349",
-    shopifyHandle: "survive-drive-sd-1000",
+    shopifyHandle: "ready-drive-rd-1000",
     recommended: true,
   },
   {
     model: "PK-1",
-    name: "Power Kit",
+    name: "Ready Power Kit",
     summary:
       "Drive, tablet and power module that runs on your DeWalt, Milwaukee or Ryobi batteries, in a 5 L Faraday dry bag.",
     price: "From $649",
-    shopifyHandle: "power-kit-pk-1",
+    shopifyHandle: "ready-power-kit-pk-1",
   },
 ];

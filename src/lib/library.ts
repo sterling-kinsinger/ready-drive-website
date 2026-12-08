@@ -170,7 +170,7 @@ export const guides: Guide[] = [
 ];
 
 /**
- * The reference shelf. `both` is on the Survive Stick and the Survive Drive;
+ * The reference shelf. `both` is on the Ready Stick and the Ready Drive;
  * `fullAdds` is extra on the 1 TB drive. Sizes are estimates until download.
  * Source: "Stick vs full drive: the final split" in the source catalog doc.
  */

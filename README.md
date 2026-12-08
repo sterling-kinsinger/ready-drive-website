@@ -1,6 +1,6 @@
-# Survive Drive website
+# Ready Drive website
 
-The public website for Survive Drive: offline survival libraries, loaded, tested and packed in North Idaho.
+The public website for Ready Drive: offline survival libraries, loaded, tested and packed in North Idaho.
 
 ## What this is, in plain words
 
@@ -34,10 +34,10 @@ Without Shopify settings, the Buy buttons show a "Store opens soon" note. That i
 
 1. In Shopify admin, install the **Headless** sales channel and create a storefront.
 2. Copy the **public access token** and your store's `.myshopify.com` address into `.env` (and later into the hosting dashboard).
-3. Create three products whose handles match `src/lib/catalog.ts`: `survive-stick-sd-64`, `survive-drive-sd-1000`, `power-kit-pk-1`.
+3. Create three products whose handles match `src/lib/catalog.ts`: `ready-stick-rd-128`, `ready-drive-rd-1000`, `ready-power-kit-pk-1`.
 
 ## Brand rules that the code follows
 
 - Never write "Made in USA" or "Assembled in USA". Use "Loaded, tested and packed in North Idaho".
-- Never call the bundle "Survive Kit" (trademark risk). It is the **Power Kit**.
+- Never use "Survive" as a product name (trademark conflicts). Write "Ready Drive" in text, "READY DRIVE" only in the logo. No ™ until an attorney clears the name, and never suggest a tie to Ready.gov or FEMA.
 - Amber is the one signal color. Calm voice, no doom words.

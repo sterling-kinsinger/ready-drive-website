@@ -9,7 +9,7 @@ import {
 } from "next/font/google";
 
 export const metadata: Metadata = {
-  title: "Survive Drive · Knowledge that outlasts the grid",
+  title: "Ready Drive · Knowledge that outlasts the grid",
   description:
     "Offline survival libraries on rugged drives. No internet, no cell towers, no subscription. Loaded, tested and packed in North Idaho.",
 };
