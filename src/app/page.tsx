@@ -75,7 +75,7 @@ const faqs = [
   },
   {
     q: "Which should I buy as a gift?",
-    a: "The Survive Stick. It holds all 12 guides and a full reference library, fits on a keychain, and makes a thoughtful gift.",
+    a: "The Survive Stick. It holds the 10 core guides and a full reference library, fits on a keychain, and makes a thoughtful gift.",
   },
   {
     q: "Where is it made?",
@@ -224,7 +224,7 @@ export default async function HomePage({
             <div className="mt-12 grid gap-12 lg:grid-cols-2">
               <div>
                 <p className="spec-s text-graphite-muted">
-                  The 12 guides · Tap any guide to see what&apos;s inside
+                  The 13 guides · Tap any guide to see what&apos;s inside
                 </p>
                 <ul className="mt-4 border-t border-cloud-line">
                   {guides.map((g) => (
@@ -235,6 +235,11 @@ export default async function HomePage({
                             {String(g.n).padStart(2, "0")}
                           </span>
                           <span className="flex-1 font-medium">{g.title}</span>
+                          {g.fullOnly && (
+                            <span className="spec-s rounded-sm bg-graphite px-1.5 py-0.5 text-[10px] text-cloud">
+                              Full drive
+                            </span>
+                          )}
                           <span
                             aria-hidden="true"
                             className="spec text-graphite-muted transition-transform group-open:rotate-45"
@@ -256,7 +261,7 @@ export default async function HomePage({
                   ))}
                 </ul>
                 <p className="mt-4 text-[15px] text-graphite-muted">
-                  All 12 guides are on every Survive Stick and Survive Drive, ready to print.
+                  Guides 1 to 10 are on every Survive Stick and Survive Drive, ready to print. Guides 11 to 13 are on the full drive.
                 </p>
               </div>
               <div>
@@ -281,15 +286,21 @@ export default async function HomePage({
                         </span>
                       </summary>
                       <div className="mt-3 text-[15px] leading-[1.55]">
-                        <p className="spec-s text-graphite-subtle">On every drive</p>
-                        <ul className="mt-1.5 list-disc space-y-1 pl-5">
-                          {r.both.map((d) => (
-                            <li key={d}>{d}</li>
-                          ))}
-                        </ul>
+                        {r.both.length > 0 && (
+                          <>
+                            <p className="spec-s text-graphite-subtle">On every drive</p>
+                            <ul className="mt-1.5 mb-3 list-disc space-y-1 pl-5">
+                              {r.both.map((d) => (
+                                <li key={d}>{d}</li>
+                              ))}
+                            </ul>
+                          </>
+                        )}
                         {r.fullAdds && (
                           <>
-                            <p className="spec-s mt-3 text-accent-text-light">Full drive adds</p>
+                            <p className="spec-s text-accent-text-light">
+                              {r.both.length > 0 ? "Full drive adds" : "Full drive only"}
+                            </p>
                             <ul className="mt-1.5 list-disc space-y-1 pl-5">
                               {r.fullAdds.map((d) => (
                                 <li key={d}>{d}</li>
@@ -411,7 +422,7 @@ export default async function HomePage({
               Peace of mind for the people you love.
             </h2>
             <p className="max-w-[560px] text-lg leading-[1.6] text-ink-muted">
-              A whole offline library on a keychain drive: all 12 guides, all of Wikipedia, maps
+              A whole offline library on a keychain drive: 10 core guides, all of Wikipedia, maps
               of all 50 states and a translator. A thoughtful gift for parents, grown
               kids or the sibling who lives three states away. Every Stick comes with a Day One
               card.

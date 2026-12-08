@@ -9,6 +9,7 @@ export type Guide = {
   summary: string;
   covers: string[];
   sources: string;
+  fullOnly?: boolean;
 };
 
 export const guides: Guide[] = [
@@ -136,6 +137,7 @@ export const guides: Guide[] = [
     summary: "For the long haul: food you grow and keep.",
     covers: ["Your first garden", "Saving seed", "Canning", "Drying food"],
     sources: "USDA canning guide, USDA Farmers' Bulletins",
+    fullOnly: true,
   },
   {
     n: 12,
@@ -148,6 +150,22 @@ export const guides: Guide[] = [
       "Basic repairs around the home",
     ],
     sources: "EPA, Appropedia, The Ship's Medicine Chest",
+    fullOnly: true,
+  },
+  {
+    n: 13,
+    title: "Living off the land",
+    summary: "Real off-grid skills for feeding your family from the land around you.",
+    covers: [
+      "Hunting, fishing and trapping, region by region",
+      "Field dressing and butchering game",
+      "Preserving meat",
+      "Root cellaring",
+      "Wild edibles and foraging",
+      "Bushcraft basics",
+    ],
+    sources: "Public-domain government and military manuals",
+    fullOnly: true,
   },
 ];
 
@@ -230,6 +248,16 @@ export const reference: Reference[] = [
     summary: "Classics for teaching, reading aloud and keeping spirits up.",
     both: ["About 1,500 classic books"],
     fullAdds: ["The full classic library, about 70 GB"],
+  },
+  {
+    title: "Living off the land library",
+    summary: "Extended off-grid skills, from game to garden.",
+    both: [],
+    fullAdds: [
+      "Hunting, fishing and trapping by region",
+      "Field dressing, butchering and preserving meat",
+      "Root cellaring, wild edibles, foraging and bushcraft",
+    ],
   },
   {
     title: "Offline AI helper",
