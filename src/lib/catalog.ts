@@ -37,7 +37,7 @@ export const products: Product[] = [
     model: "PK-1",
     name: "Ready Power Kit",
     summary:
-      "Drive, tablet and power module that runs on your DeWalt, Milwaukee or Ryobi batteries, in a 5 L Faraday dry bag.",
+      "The full 1 TB Ready Drive, plus a loaded tablet and a power module that runs on your DeWalt, Milwaukee or Ryobi batteries. All in a 5 L waterproof Faraday dry bag.",
     price: "From $649",
     shopifyHandle: "ready-power-kit-pk-1",
   },
