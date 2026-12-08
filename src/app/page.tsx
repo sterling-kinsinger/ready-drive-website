@@ -9,6 +9,7 @@ import {
   QcTag,
   TopoLines,
 } from "~/components/brand";
+import { RouteDemo, SearchDemo, TranslatorDemo } from "~/components/demos";
 import { products } from "~/lib/catalog";
 import { guides, reference } from "~/lib/library";
 
@@ -20,8 +21,18 @@ import { guides, reference } from "~/lib/library";
 const navLinks = [
   { href: "#models", label: "Drives" },
   { href: "#power-kit", label: "Power Kits" },
+  { href: "#see-it-work", label: "See It Work" },
   { href: "#library", label: "The Library" },
   { href: "#our-shop", label: "Our Shop" },
+];
+
+const comparison = [
+  ["Search for what's happening", "Yes, in seconds", "Only with signal", "Index only"],
+  ["Maps and directions", "Yes, all 50 states", "Only with signal", "Paper atlas"],
+  ["Translate a language", "Yes, plus Morse code", "Only with signal", "Phrasebook"],
+  ["Medical reference", "Yes, with pictures", "Only with signal", "One or two books"],
+  ["Fits in a pocket", "Yes", "Yes", "No"],
+  ["Protected from surges", "Faraday dry bag", "No", "Yes"],
 ];
 
 const specs = [
@@ -314,6 +325,62 @@ export default async function HomePage({
                   ))}
                 </div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ---------- See it work (interactive previews) ---------- */}
+        <section id="see-it-work" className="scroll-mt-4 border-b border-line">
+          <div className="mx-auto max-w-[1440px] px-4 py-16 md:px-10 lg:p-20">
+            <div className="flex flex-col gap-4 md:flex-row md:items-baseline md:justify-between">
+              <h2 className="font-display text-[34px] leading-[1.1] md:text-5xl">
+                See it work. No signal needed.
+              </h2>
+              <p className="spec text-ink-subtle">Preview · try it</p>
+            </div>
+            <p className="mt-5 max-w-[720px] text-lg leading-[1.6] text-ink-muted">
+              Type what&apos;s happening and get plain steps, with the source to back them up.
+              Find your way when the car&apos;s navigation has no service. Talk with a neighbor
+              who speaks Spanish, or send a message in Morse code.
+            </p>
+            <div className="mt-10 grid gap-6 lg:grid-cols-3">
+              <SearchDemo />
+              <RouteDemo />
+              <TranslatorDemo />
+            </div>
+
+            <h3 className="mt-16 font-semiwide text-2xl font-extrabold">Why a drive?</h3>
+            <div className="mt-5 overflow-x-auto">
+              <table className="w-full min-w-[560px] border-collapse text-left text-[15px]">
+                <thead>
+                  <tr className="border-b border-line-strong">
+                    <th scope="col" className="spec-s py-3 pr-4 font-normal text-ink-subtle">
+                      When the grid is down
+                    </th>
+                    <th scope="col" className="spec-s py-3 pr-4 font-normal text-accent">
+                      Survive Drive
+                    </th>
+                    <th scope="col" className="spec-s py-3 pr-4 font-normal text-ink-subtle">
+                      Phone + internet
+                    </th>
+                    <th scope="col" className="spec-s py-3 font-normal text-ink-subtle">
+                      Printed books
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {comparison.map((row) => (
+                    <tr key={row[0]} className="border-b border-line">
+                      <th scope="row" className="py-3 pr-4 font-bold">
+                        {row[0]}
+                      </th>
+                      <td className="py-3 pr-4 text-ink">{row[1]}</td>
+                      <td className="py-3 pr-4 text-ink-muted">{row[2]}</td>
+                      <td className="py-3 text-ink-muted">{row[3]}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           </div>
         </section>
