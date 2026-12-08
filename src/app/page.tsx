@@ -26,6 +26,57 @@ const navLinks = [
   { href: "#our-shop", label: "Our Shop" },
 ];
 
+const uses = [
+  {
+    tag: "Hunters",
+    title: "Elk camp and the back forty",
+    body: "First aid, offline maps and signaling a day's hike past the last bar of signal. The full drive adds topo maps and field dressing.",
+    pick: "Stick in your pack",
+  },
+  {
+    tag: "Road trips + overlanding",
+    title: "Dead zones on the highway",
+    body: "Offline maps and directions when the car's navigation can't find a tower.",
+    pick: "Stick in the glovebox",
+  },
+  {
+    tag: "Boaters + anglers",
+    title: "Out on the water",
+    body: "Nautical charts and first aid when there's no cell service offshore.",
+    pick: "Drive on board",
+  },
+  {
+    tag: "Pilots",
+    title: "After an off-airport landing",
+    body: "Survival manuals, signaling and first aid for your survival kit. Not for flight navigation.",
+    pick: "Stick in the survival kit",
+  },
+  {
+    tag: "Cabins + homesteads",
+    title: "Where the internet never reached",
+    body: "Growing, preserving, repairs and an encyclopedia for places with no broadband.",
+    pick: "Drive on the shelf",
+  },
+  {
+    tag: "Mission trips + travel",
+    title: "Far from home",
+    body: "Translator, phrasebooks and medical reference when you don't speak the language.",
+    pick: "Stick in your carry-on",
+  },
+  {
+    tag: "Homeschool families",
+    title: "A library that never logs off",
+    body: "All of Wikipedia and 1,500 classic books, with no ads, feeds or screen-time traps.",
+    pick: "Drive at home",
+  },
+  {
+    tag: "Truckers + long hauls",
+    title: "Miles of no service",
+    body: "Maps, first aid and something good to read on the long, quiet stretches.",
+    pick: "Stick in the cab",
+  },
+];
+
 const comparison = [
   ["Search for what's happening", "Yes, in seconds", "Only with signal", "Index only"],
   ["Maps and directions", "Yes, all 50 states", "Only with signal", "Paper atlas"],
@@ -381,6 +432,29 @@ export default async function HomePage({
                   ))}
                 </tbody>
               </table>
+            </div>
+          </div>
+        </section>
+
+        {/* ---------- Beyond the grid: everyday uses ---------- */}
+        <section id="uses" className="scroll-mt-4 border-b border-line bg-surface-band">
+          <div className="mx-auto max-w-[1440px] px-4 py-16 md:px-10 lg:p-20">
+            <h2 className="font-display text-[34px] leading-[1.1] md:text-5xl">
+              Made for anywhere without a signal.
+            </h2>
+            <p className="mt-5 max-w-[720px] text-lg leading-[1.6] text-ink-muted">
+              You don&apos;t need a disaster to lose your signal. A lot of good country has none.
+              Keep a Survive Stick wherever you go, and a Survive Drive wherever you live.
+            </p>
+            <div className="mt-10 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+              {uses.map((u) => (
+                <article key={u.tag} className="flex flex-col gap-2 bg-surface-raised p-6">
+                  <span className="spec-s text-accent">{u.tag}</span>
+                  <h3 className="font-semiwide text-xl leading-tight font-extrabold">{u.title}</h3>
+                  <p className="text-[15px] leading-[1.55] text-ink-muted">{u.body}</p>
+                  <span className="spec-s mt-auto pt-3 text-ink-subtle">Best pick · {u.pick}</span>
+                </article>
+              ))}
             </div>
           </div>
         </section>
