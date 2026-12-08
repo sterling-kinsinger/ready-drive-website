@@ -247,7 +247,7 @@ export const reference: Reference[] = [
     title: "Classic books",
     summary: "Classics for teaching, reading aloud and keeping spirits up.",
     both: ["About 1,500 classic books"],
-    fullAdds: ["The full classic library, about 70 GB"],
+    fullAdds: ["The full public-domain library: more than 70,000 books"],
   },
   {
     title: "Living off the land library",

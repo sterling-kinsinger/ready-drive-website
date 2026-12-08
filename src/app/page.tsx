@@ -20,6 +20,7 @@ import { guides, reference } from "~/lib/library";
 
 const navLinks = [
   { href: "#models", label: "Drives" },
+  { href: "#compare", label: "Stick vs Drive" },
   { href: "#power-kit", label: "Power Kits" },
   { href: "#see-it-work", label: "See It Work" },
   { href: "#library", label: "The Library" },
@@ -95,13 +96,73 @@ const comparison = [
   ["Translate a language", "Yes, plus Morse code", "Only with signal", "Phrasebook"],
   ["Medical reference", "Yes, with pictures", "Only with signal", "One or two books"],
   ["Fits in a pocket", "Yes", "Yes", "No"],
-  ["Protected from surges", "Faraday dry bag", "No", "Yes"],
+  ["Protected from surges", "Faraday bag", "No", "Yes"],
+];
+
+/** Ready Stick vs Ready Drive, row by row. Keep in step with src/lib/library.ts. */
+const stickVsDrive: { label: string; stick: string; drive: string }[] = [
+  { label: "Price", stick: "$69", drive: "$349" },
+  {
+    label: "Storage",
+    stick: "128 GB keychain stick",
+    drive: "1 TB rugged SSD, about 8 times the room, and much faster to open and search",
+  },
+  {
+    label: "Beginner guides",
+    stick: "10 core guides: water, food, first aid, power, protection and more",
+    drive: "All 13, adding growing and preserving food, long-term water and medicine, and living off the land",
+  },
+  {
+    label: "Wikipedia",
+    stick: "More than 7 million articles, text only",
+    drive: "Every article with all its pictures, maps and diagrams",
+  },
+  {
+    label: "Maps",
+    stick: "Street maps of all 50 states",
+    drive: "Street maps, plus USGS topo maps with rivers and springs, and NOAA nautical charts",
+  },
+  {
+    label: "Books",
+    stick: "About 1,500 classics",
+    drive: "More than 70,000 public-domain books",
+  },
+  {
+    label: "Hunting, foraging and homestead",
+    stick: "Not included",
+    drive: "Living off the land library: hunting, fishing, trapping, butchering, root cellaring, wild edibles, plus the USDA farm and garden archive",
+  },
+  {
+    label: "Translator",
+    stick: "English plus 5 languages",
+    drive: "20+ languages, plus dictionaries",
+  },
+  {
+    label: "Offline AI helper",
+    stick: "A small helper for quick answers",
+    drive: "A larger, smarter helper with fuller answers",
+  },
+  {
+    label: "Also on both",
+    stick: "Medical encyclopedia, Army and FEMA manuals, how-to archives, three Bibles",
+    drive: "The same, all included",
+  },
+  {
+    label: "Bag",
+    stick: "Water-resistant Faraday key-fob pouch",
+    drive: "Waterproof Faraday roll-top dry bag",
+  },
+  {
+    label: "Best for",
+    stick: "Gifts, the glovebox, a backpack or a go-bag",
+    drive: "Home base, the cabin, the whole family's plan",
+  },
 ];
 
 const specs = [
-  { label: "Capacity", value: "1 TB" },
+  { label: "Capacity", value: "128 GB or 1 TB" },
   { label: "Connection", value: "USB-C" },
-  { label: "Protection", value: "Faraday dry bag" },
+  { label: "Protection", value: "Faraday bag" },
   { label: "First 90 days", value: "Step-by-step" },
   { label: "Quality check", value: "By hand, in Idaho" },
 ];
@@ -231,14 +292,20 @@ export default async function HomePage({
                 Knowledge that outlasts the grid.
               </h1>
               <p className="max-w-[560px] text-lg leading-[1.55] text-ink-muted md:text-xl">
-                Field-tested survival knowledge on a rugged 1&nbsp;TB drive, sealed in a waterproof
-                Faraday dry bag. No internet, no cell towers, no subscription. Ready
-                whenever, wherever you need it.
+                Field-tested survival knowledge on a rugged drive, sealed in a Faraday bag. No
+                internet, no cell towers, no subscription. Ready whenever, wherever you need it.
               </p>
               <div className="mt-1.5 flex flex-wrap gap-4">
                 <PrimaryLink href="#models">Shop the RD-1000 · $349</PrimaryLink>
-                <OutlineLink href="#library">What&apos;s inside</OutlineLink>
+                <OutlineLink href="#compare">What&apos;s inside</OutlineLink>
               </div>
+              <a href="#gift" className="group -mt-2 self-start text-[15px] text-ink-muted hover:text-ink">
+                Or start with the <span className="font-bold text-ink">Ready Stick · $69</span>, the
+                keychain version made for gifts{" "}
+                <span aria-hidden="true" className="text-accent transition-transform group-hover:translate-x-0.5">
+                  →
+                </span>
+              </a>
             </div>
             <DriveIllustration />
           </div>
@@ -301,6 +368,87 @@ export default async function HomePage({
                 </div>
               </article>
             ))}
+          </div>
+        </section>
+
+        {/* ---------- Stick vs Drive ---------- */}
+        <section id="compare" className="scroll-mt-4 border-t border-line">
+          <div className="mx-auto max-w-[1440px] px-4 py-16 md:px-10 lg:px-20 lg:py-[72px]">
+            <span className="spec text-accent">RD-128 vs RD-1000</span>
+            <h2 className="mt-3 font-display text-[34px] leading-[1.1] md:text-5xl">
+              Stick or Drive? Here&apos;s what you get.
+            </h2>
+            <p className="mt-5 max-w-[720px] text-lg leading-[1.6] text-ink-muted">
+              The Ready Stick carries the essentials for a few days to a few months. The Ready
+              Drive carries the whole library for the long haul: every picture, every map layer,
+              more than 70,000 books and the skills to live off the land.
+            </p>
+            {/* Phones: one block per row so both products stay on screen */}
+            <div className="mt-10 border-t border-line-strong md:hidden">
+              {stickVsDrive.map((row) => (
+                <dl key={row.label} className="border-b border-line py-4">
+                  <dt className="spec-s text-ink-subtle">{row.label}</dt>
+                  <dd className="mt-2 grid grid-cols-[64px_1fr] gap-x-3 gap-y-1.5 text-[15px] leading-[1.5]">
+                    <span className="spec-s pt-0.5 text-ink-subtle">Stick</span>
+                    <span className="text-ink-muted">{row.stick}</span>
+                    <span className="spec-s pt-0.5 text-accent">Drive</span>
+                    <span className="text-ink">{row.drive}</span>
+                  </dd>
+                </dl>
+              ))}
+              <div className="flex flex-col gap-3 pt-6">
+                <BuyButton handle="ready-drive-rd-1000" label="Buy the Drive · $349" primary />
+                <BuyButton handle="ready-stick-rd-128" label="Buy the Stick · $69" />
+              </div>
+            </div>
+            <div className="mt-10 hidden md:block">
+              <table className="w-full border-collapse text-left text-[15px]">
+                <thead>
+                  <tr className="border-b border-line-strong">
+                    <th scope="col" className="w-[22%] py-4 pr-4 align-bottom">
+                      <span className="sr-only">Feature</span>
+                    </th>
+                    <th scope="col" className="w-[33%] py-4 pr-6 align-bottom">
+                      <span className="spec-s block font-normal text-ink-subtle">RD-128</span>
+                      <span className="font-semiwide text-xl font-extrabold">Ready Stick</span>
+                    </th>
+                    <th scope="col" className="py-4 align-bottom">
+                      <span className="spec-s block font-normal text-accent">RD-1000 · Recommended</span>
+                      <span className="font-semiwide text-xl font-extrabold">Ready Drive</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {stickVsDrive.map((row) => (
+                    <tr key={row.label} className="border-b border-line align-top">
+                      <th scope="row" className="spec-s py-4 pr-4 font-normal text-ink-subtle">
+                        {row.label}
+                      </th>
+                      <td className="py-4 pr-6 text-ink-muted">{row.stick}</td>
+                      <td className="py-4 text-ink">{row.drive}</td>
+                    </tr>
+                  ))}
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td />
+                    <td className="pt-6 pr-6">
+                      <BuyButton handle="ready-stick-rd-128" label="Buy the Stick · $69" />
+                    </td>
+                    <td className="pt-6">
+                      <BuyButton handle="ready-drive-rd-1000" label="Buy the Drive · $349" primary />
+                    </td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+            <p className="mt-6 text-[15px] text-ink-muted">
+              Want to see each item? Open{" "}
+              <a href="#library" className="text-ink underline decoration-accent underline-offset-4 hover:text-accent">
+                The Library
+              </a>{" "}
+              below.
+            </p>
           </div>
         </section>
 
@@ -596,7 +744,7 @@ export default async function HomePage({
         </section>
 
         {/* ---------- Gift (Ready Stick) ---------- */}
-        <section className="mx-auto grid max-w-[1440px] items-center gap-12 px-4 py-16 md:px-10 lg:grid-cols-[1fr_1fr] lg:p-20">
+        <section id="gift" className="scroll-mt-4 mx-auto grid max-w-[1440px] items-center gap-12 px-4 py-16 md:px-10 lg:grid-cols-[1fr_1fr] lg:p-20">
           <div className="relative order-2 flex min-h-[280px] items-center justify-center rounded-md border border-line bg-surface-raised lg:order-1">
             {/* Placeholder drawing of the keychain stick until photos exist */}
             <div className="flex items-center gap-0">
