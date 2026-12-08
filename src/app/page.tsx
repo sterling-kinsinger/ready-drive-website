@@ -75,7 +75,7 @@ const faqs = [
   },
   {
     q: "Which should I buy as a gift?",
-    a: "The Survive Stick. It holds the 90-day essentials, fits on a keychain, and costs less than a nice dinner out.",
+    a: "The Survive Stick. It holds all 12 guides and a full reference library, fits on a keychain, and makes a thoughtful gift.",
   },
   {
     q: "Where is it made?",
@@ -235,11 +235,6 @@ export default async function HomePage({
                             {String(g.n).padStart(2, "0")}
                           </span>
                           <span className="flex-1 font-medium">{g.title}</span>
-                          {g.fullOnly && (
-                            <span className="spec-s rounded-sm bg-graphite px-1.5 py-0.5 text-[10px] text-cloud">
-                              Full drive
-                            </span>
-                          )}
                           <span
                             aria-hidden="true"
                             className="spec text-graphite-muted transition-transform group-open:rotate-45"
@@ -261,17 +256,16 @@ export default async function HomePage({
                   ))}
                 </ul>
                 <p className="mt-4 text-[15px] text-graphite-muted">
-                  Guides 1 to 10 are on every Survive Stick and Survive Drive. Guides 11 and 12 are
-                  on the full drive.
+                  All 12 guides are on every Survive Stick and Survive Drive, ready to print.
                 </p>
               </div>
               <div>
                 <p className="spec-s text-graphite-muted">
-                  The reference shelf · Full drive · Tap to open
+                  The reference shelf · Tap to open
                 </p>
                 <div className="mt-4 grid gap-px border border-cloud-line bg-cloud-line sm:grid-cols-2">
                   {reference.map((r) => (
-                    <details key={r.title} className="group bg-cloud-raised p-5">
+                    <details key={r.title} className="group bg-cloud-raised p-5 sm:odd:last:col-span-2">
                       <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
                         <span className="flex items-baseline justify-between gap-3">
                           <span className="font-bold">{r.title}</span>
@@ -286,11 +280,25 @@ export default async function HomePage({
                           {r.summary}
                         </span>
                       </summary>
-                      <ul className="mt-3 list-disc space-y-1 pl-5 text-[15px] leading-[1.55]">
-                        {r.details.map((d) => (
-                          <li key={d}>{d}</li>
-                        ))}
-                      </ul>
+                      <div className="mt-3 text-[15px] leading-[1.55]">
+                        <p className="spec-s text-graphite-subtle">On every drive</p>
+                        <ul className="mt-1.5 list-disc space-y-1 pl-5">
+                          {r.both.map((d) => (
+                            <li key={d}>{d}</li>
+                          ))}
+                        </ul>
+                        {r.fullAdds && (
+                          <>
+                            <p className="spec-s mt-3 text-accent-text-light">Full drive adds</p>
+                            <ul className="mt-1.5 list-disc space-y-1 pl-5">
+                              {r.fullAdds.map((d) => (
+                                <li key={d}>{d}</li>
+                              ))}
+                            </ul>
+                          </>
+                        )}
+                        {r.note && <p className="mt-3 text-graphite-muted">{r.note}</p>}
+                      </div>
                     </details>
                   ))}
                 </div>
@@ -389,7 +397,7 @@ export default async function HomePage({
             <div className="flex items-center gap-0">
               <div className="h-16 w-44 rounded-l-[14px] rounded-r-md border-[6px] border-gunmetal bg-[#1d2024] px-4 py-2.5">
                 <p className="font-wide text-[11px] font-extrabold tracking-[.08em]">SURVIVE DRIVE</p>
-                <p className="spec-s mt-1.5 text-[9px] text-ink-subtle">SD-64 · 64 GB</p>
+                <p className="spec-s mt-1.5 text-[9px] text-ink-subtle">SD-128 · 128 GB</p>
               </div>
               <div className="h-8 w-7 rounded-r-sm bg-[#8d969e]" />
             </div>
@@ -398,17 +406,18 @@ export default async function HomePage({
             </span>
           </div>
           <div className="order-1 flex flex-col gap-6 lg:order-2">
-            <span className="spec text-accent">SD-64 · Survive Stick · $79</span>
+            <span className="spec text-accent">SD-128 · Survive Stick</span>
             <h2 className="font-display text-[34px] leading-[1.1] md:text-5xl">
               Peace of mind for the people you love.
             </h2>
             <p className="max-w-[560px] text-lg leading-[1.6] text-ink-muted">
-              The 90-day essentials on a keychain drive. A thoughtful gift for parents, grown
+              A whole offline library on a keychain drive: all 12 guides, all of Wikipedia, maps
+              of all 50 states and a translator. A thoughtful gift for parents, grown
               kids or the sibling who lives three states away. Every Stick comes with a Day One
               card.
             </p>
             <div>
-              <BuyButton handle="survive-stick-sd-64" label="Give a Survive Stick" />
+              <BuyButton handle="survive-stick-sd-128" label="Give a Survive Stick" />
             </div>
           </div>
         </section>

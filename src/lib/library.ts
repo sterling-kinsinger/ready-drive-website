@@ -9,7 +9,6 @@ export type Guide = {
   summary: string;
   covers: string[];
   sources: string;
-  fullOnly?: boolean;
 };
 
 export const guides: Guide[] = [
@@ -137,7 +136,6 @@ export const guides: Guide[] = [
     summary: "For the long haul: food you grow and keep.",
     covers: ["Your first garden", "Saving seed", "Canning", "Drying food"],
     sources: "USDA canning guide, USDA Farmers' Bulletins",
-    fullOnly: true,
   },
   {
     n: 12,
@@ -150,53 +148,77 @@ export const guides: Guide[] = [
       "Basic repairs around the home",
     ],
     sources: "EPA, Appropedia, The Ship's Medicine Chest",
-    fullOnly: true,
   },
 ];
 
-export type Reference = { title: string; summary: string; details: string[] };
+/**
+ * The reference shelf. `both` is on the Survive Stick and the Survive Drive;
+ * `fullAdds` is extra on the 1 TB drive. Sizes are estimates until download.
+ * Source: "Stick vs full drive: the final split" in the source catalog doc.
+ */
+export type Reference = {
+  title: string;
+  summary: string;
+  both: string[];
+  fullAdds?: string[];
+  note?: string;
+};
 
 export const reference: Reference[] = [
   {
     title: "Offline encyclopedia",
     summary: "All of English Wikipedia, searchable with no signal.",
-    details: [
-      "Millions of articles, with pictures",
-      "Search by keyword, just like online",
-      "Opens in any web browser on a computer, or in the free Kiwix app on phones and tablets",
-    ],
+    both: ["More than 7 million articles, text only", "Search by keyword, just like online"],
+    fullAdds: ["Every article with all its pictures"],
   },
   {
-    title: "Medical reference",
-    summary: "Plain-language health and first-aid references.",
-    details: [
-      "WikiMed: Wikipedia's medical articles in one searchable library",
+    title: "Medical encyclopedia",
+    summary: "Plain-language health and first-aid references, with pictures.",
+    both: [
+      "A medical encyclopedia with pictures",
       "Public-domain US Army first aid manuals",
       "CDC guidance on illness and injuries",
     ],
   },
   {
-    title: "Maps",
-    summary: "Street and topographic maps for when your phone has no service.",
-    details: [
-      "Street maps you can zoom into, without a signal",
-      "Topographic maps that show terrain, water and trails",
-      "Marine charts for coasts and lakes",
+    title: "Interactive maps",
+    summary: "Street maps you can search, for all 50 states.",
+    both: ["Offline street maps with search and directions, all 50 states"],
+    fullAdds: ["USGS topographic maps with rivers and springs", "NOAA nautical charts"],
+  },
+  {
+    title: "Offline translator",
+    summary: "English to and from other languages, with no internet.",
+    both: [
+      "English to and from Spanish, French, German, Portuguese and Italian",
+      "An English dictionary",
+      "Travel phrasebooks for many languages",
+    ],
+    fullAdds: ["20+ languages, plus dictionaries"],
+    note: "Full-sentence translation runs on a computer. On phones and tablets, use the phrasebooks and dictionaries.",
+  },
+  {
+    title: "Field manuals and government guides",
+    summary: "Public-domain manuals cleared for public release.",
+    both: [
+      "US Army survival, SERE, first aid and land navigation manuals",
+      "FEMA, CDC, EPA and USDA guides",
+      "Nuclear War Survival Skills (1979 text)",
     ],
   },
   {
-    title: "Field manuals",
-    summary: "Public-domain military and government manuals.",
-    details: [
-      "US Army survival, first aid and field hygiene manuals",
-      "Ready.gov and FEMA guides for floods, fire, winter storms and outages",
-      "Only manuals cleared for public release",
+    title: "Practical how-to",
+    summary: "Answers and plans for fixing and building things.",
+    both: [
+      "Question-and-answer archives on DIY, electrical, cooking, gardening, outdoors and ham radio",
+      "Low-tech build plans",
     ],
+    fullAdds: ["The USDA farm and garden archive"],
   },
   {
     title: "Scripture",
     summary: "Three Bible translations with a concordance.",
-    details: [
+    both: [
       "King James Version",
       "World English Bible",
       "Berean Standard Bible",
@@ -206,10 +228,14 @@ export const reference: Reference[] = [
   {
     title: "Classic books",
     summary: "Classics for teaching, reading aloud and keeping spirits up.",
-    details: [
-      "Public-domain literature, history and how-to books",
-      "Stories for children and families",
-      "Practical old books on farming, building and craft",
-    ],
+    both: ["About 1,500 classic books"],
+    fullAdds: ["The full classic library, about 70 GB"],
+  },
+  {
+    title: "Offline AI helper",
+    summary: "Ask questions in plain English and get answers from the library.",
+    both: ["A small AI helper that runs on your own computer"],
+    fullAdds: ["A larger, smarter AI helper"],
+    note: "Needs a laptop or desktop with 8 to 16 GB of memory. Not for phones or tablets.",
   },
 ];

@@ -17,12 +17,12 @@ export type Product = {
 
 export const products: Product[] = [
   {
-    model: "SD-64",
+    model: "SD-128",
     name: "Survive Stick",
     summary:
-      "The 90-day essentials on a 64 GB keychain drive. Made to give to someone you love.",
-    price: "$79",
-    shopifyHandle: "survive-stick-sd-64",
+      "All 12 guides, all of Wikipedia, maps of all 50 states and a translator on a 128 GB keychain drive. Made to give.",
+    price: "Price coming soon",
+    shopifyHandle: "survive-stick-sd-128",
   },
   {
     model: "SD-1000",
