@@ -64,7 +64,7 @@ const steps = [
   {
     n: "02",
     title: "Plug it in when you need it",
-    body: "Any laptop or tablet with a USB port opens it. No internet, no app, no account, no subscription.",
+    body: "Any computer, tablet or phone with a USB port opens it. No internet, no account, no subscription.",
   },
   {
     n: "03",
@@ -88,7 +88,11 @@ const faqs = [
   },
   {
     q: "Will it work with my phone?",
-    a: "Most newer phones and tablets with a USB-C port can open it. For the best reading, use a laptop or tablet. The Power Kit includes a tablet that is ready to go.",
+    a: "Yes. Android phones and iPhone 15 or newer plug straight into the USB-C end. Older iPhones with a Lightning port need a Lightning-to-USB adapter, which you can add at checkout. For the best reading, use a laptop or tablet. The Power Kit includes a tablet that is ready to go.",
+  },
+  {
+    q: "Is there anything to set up before an emergency?",
+    a: "Yes, one thing, and it takes five minutes. If you plan to read on a phone or tablet, install the free Kiwix app now, while you still have internet. It opens the offline encyclopedia and medical library. Computers need nothing extra. Your Day One card walks you through it.",
   },
   {
     q: "Which should I buy as a gift?",
@@ -291,6 +295,25 @@ export default async function HomePage({
               </li>
             ))}
           </ol>
+          <div className="mt-10 flex flex-col gap-4 rounded-md border border-line bg-surface-raised p-6 md:flex-row md:items-center md:justify-between md:p-8">
+            <div className="flex flex-col gap-2">
+              <span className="spec-s text-ink-subtle">Works with</span>
+              <p className="font-semiwide text-lg font-extrabold md:text-xl">
+                Windows · Mac · Android · iPhone 15 and newer · iPad
+              </p>
+              <p className="text-[15px] leading-[1.55] text-ink-muted">
+                Fits USB-C and regular USB ports. Older iPhones need a Lightning adapter,
+                available at checkout.
+              </p>
+            </div>
+            <div className="flex flex-col gap-2 md:max-w-[380px]">
+              <span className="spec-s text-accent">Before you need it</span>
+              <p className="text-[15px] leading-[1.55] text-ink-muted">
+                Reading on a phone or tablet? Install the free Kiwix app today, while you still
+                have internet.
+              </p>
+            </div>
+          </div>
         </section>
 
         {/* ---------- Power Kit ---------- */}
