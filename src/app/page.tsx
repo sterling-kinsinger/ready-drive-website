@@ -28,9 +28,21 @@ const navLinks = [
 
 const uses = [
   {
+    tag: "Preppers",
+    title: "The knowledge half of your preps",
+    body: "Food and water are stored. Now store the know-how: guides, manuals and references in one place.",
+    pick: "Drive with your supplies",
+  },
+  {
     tag: "Hunters",
     title: "Elk camp and the back forty",
     body: "First aid, offline maps and signaling a day's hike past the last bar of signal. The full drive adds topo maps and field dressing.",
+    pick: "Stick in your pack",
+  },
+  {
+    tag: "Snowmobilers + backcountry skiers",
+    title: "Deep snow, no bars",
+    body: "Offline maps, cold-weather first aid and signaling for when a ride or a tour goes long.",
     pick: "Stick in your pack",
   },
   {
@@ -446,7 +458,7 @@ export default async function HomePage({
               You don&apos;t need a disaster to lose your signal. A lot of good country has none.
               Keep a Survive Stick wherever you go, and a Survive Drive wherever you live.
             </p>
-            <div className="mt-10 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-10 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
               {uses.map((u) => (
                 <article key={u.tag} className="flex flex-col gap-2 bg-surface-raised p-6">
                   <span className="spec-s text-accent">{u.tag}</span>
@@ -455,6 +467,14 @@ export default async function HomePage({
                   <span className="spec-s mt-auto pt-3 text-ink-subtle">Best pick · {u.pick}</span>
                 </article>
               ))}
+            </div>
+            <div className="mt-6 flex flex-col gap-3 rounded-md border border-accent bg-surface-raised p-6 md:flex-row md:items-center md:gap-8 md:p-8">
+              <span className="spec shrink-0 text-accent">Backup for your GPS</span>
+              <p className="text-[15px] leading-[1.6] text-ink-muted">
+                Handheld GPS dead? Boat plotter or car screen gone dark? Your phone&apos;s own GPS
+                still works with no cell signal. Pair it with the offline maps on the drive and
+                you can still find your way home.
+              </p>
             </div>
           </div>
         </section>
