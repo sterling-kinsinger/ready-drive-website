@@ -26,7 +26,7 @@ const navLinks = [
 const specs = [
   { label: "Capacity", value: "1 TB" },
   { label: "Connection", value: "USB-C" },
-  { label: "Protection", value: "Faraday pouch" },
+  { label: "Protection", value: "Faraday dry bag" },
   { label: "First 90 days", value: "Step-by-step" },
   { label: "Quality check", value: "By hand, in Idaho" },
 ];
@@ -59,7 +59,7 @@ const steps = [
   {
     n: "01",
     title: "Put it on the shelf",
-    body: "Keep the drive in its shielded pouch with your other supplies. It needs no charging. Plug it in once a year to check that all is well.",
+    body: "Keep the drive rolled up in its Faraday dry bag with your other supplies. It needs no charging. Plug it in once a year to check that all is well.",
   },
   {
     n: "02",
@@ -79,8 +79,8 @@ const faqs = [
     a: "No. Everything is stored on the drive. If the power and the cell towers are down, it still opens on a laptop or tablet.",
   },
   {
-    q: "What does the Faraday pouch do?",
-    a: "It is a shielded bag that blocks outside electrical fields. It helps protect the drive from a strong electrical surge, such as one from a solar storm or an EMP. Keep the drive sealed inside it when you are not using it.",
+    q: "What does the Faraday dry bag do?",
+    a: "It is a waterproof roll-top bag with a metal-fabric lining that blocks outside electrical fields. It keeps out water and dust too. It helps protect the drive from a strong electrical surge, such as one from a solar storm or an EMP. Keep the drive sealed inside it when you are not using it.",
   },
   {
     q: "Will it work with my phone?",
@@ -148,8 +148,8 @@ export default async function HomePage({
                 Knowledge that outlasts the grid.
               </h1>
               <p className="max-w-[560px] text-lg leading-[1.55] text-ink-muted md:text-xl">
-                Field-tested survival knowledge on a rugged 1&nbsp;TB drive, sealed in a shielded
-                waxed-canvas pouch. No internet, no cell towers, no subscription. Ready on the
+                Field-tested survival knowledge on a rugged 1&nbsp;TB drive, sealed in a waterproof
+                Faraday dry bag. No internet, no cell towers, no subscription. Ready on the
                 shelf for years.
               </p>
               <div className="mt-1.5 flex flex-wrap gap-4">
@@ -299,8 +299,9 @@ export default async function HomePage({
               </h2>
               <p className="max-w-[560px] text-lg leading-[1.6] text-ink-muted">
                 The Power Kit pairs the SD-1000 with a tablet that is loaded and ready, plus a
-                small power module that clips onto the tool batteries you already own. Pick your
-                platform at checkout.
+                small power module that clips onto the tool batteries you already own. The drive
+                and tablet share a 5-liter waterproof Faraday dry bag. Pick your platform at
+                checkout.
               </p>
               <div>
                 <BuyButton handle="power-kit-pk-1" label="Build your Power Kit · from $649" primary />
@@ -372,7 +373,7 @@ export default async function HomePage({
               </h2>
               <p className="max-w-[640px] text-lg leading-[1.6] text-ink-muted">
                 We&apos;re a small, Idaho-owned shop. Every drive is loaded with the library,
-                tested, sealed in its pouch and signed by the person who packed it.
+                tested, sealed in its dry bag and signed by the person who packed it.
                 If something isn&apos;t right, you can reach a real person here.
               </p>
             </div>

@@ -56,14 +56,16 @@ export function QcTag({ className = "" }: { className?: string }) {
   );
 }
 
-/** Drawing of the SD-1000 and its pouch. Replace with product photos. */
+/** Drawing of the SD-1000 and its Faraday dry bag. Replace with product photos. */
 export function DriveIllustration() {
   return (
     <div className="relative mx-auto aspect-[520/480] w-full max-w-[520px]">
-      {/* Waxed-canvas Faraday pouch */}
-      <div className="absolute top-[8%] left-[8%] flex h-[83%] w-[63%] flex-col items-center justify-end rounded-2xl bg-canvas pb-[7%] shadow-[0_30px_60px_rgba(0,0,0,.5)] outline-2 -outline-offset-[14px] outline-dashed outline-canvas-stitch">
-        <span className="spec-s text-[10px] tracking-[.24em] text-canvas-ink">
-          Shielded field pouch
+      {/* Black roll-top Faraday dry bag with a canvas brand tag */}
+      <div className="absolute top-[8%] left-[8%] flex h-[83%] w-[63%] flex-col items-center justify-end rounded-xl border border-[#3a4046] bg-[#0b0c0d] pb-[7%] shadow-[0_30px_60px_rgba(0,0,0,.5)]">
+        {/* Rolled top */}
+        <div className="absolute inset-x-0 top-0 h-[16%] rounded-t-xl border-b-2 border-[#2c3136] bg-[#191b1d]" />
+        <span className="absolute top-[22%] left-[10%] rounded-sm bg-canvas px-2.5 py-1 spec-s text-[9px] tracking-[.2em] text-canvas-ink">
+          Faraday dry bag
         </span>
       </div>
       {/* The drive */}

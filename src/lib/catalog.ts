@@ -28,7 +28,7 @@ export const products: Product[] = [
     model: "SD-1000",
     name: "Survive Drive",
     summary:
-      "The full grid-down library on a 1 TB drive, in a shielded waxed-canvas pouch.",
+      "The full grid-down library on a 1 TB drive, in a waterproof Faraday dry bag.",
     price: "$349",
     shopifyHandle: "survive-drive-sd-1000",
     recommended: true,
@@ -37,7 +37,7 @@ export const products: Product[] = [
     model: "PK-1",
     name: "Power Kit",
     summary:
-      "Drive, tablet and power module that runs on your DeWalt, Milwaukee or Ryobi batteries.",
+      "Drive, tablet and power module that runs on your DeWalt, Milwaukee or Ryobi batteries, in a 5 L Faraday dry bag.",
     price: "From $649",
     shopifyHandle: "power-kit-pk-1",
   },
