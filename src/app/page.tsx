@@ -210,8 +210,8 @@ export default async function HomePage({
               </h1>
               <p className="max-w-[560px] text-lg leading-[1.55] text-ink-muted md:text-xl">
                 Field-tested survival knowledge on a rugged 1&nbsp;TB drive, sealed in a waterproof
-                Faraday dry bag. No internet, no cell towers, no subscription. Ready on the
-                shelf for years.
+                Faraday dry bag. No internet, no cell towers, no subscription. Ready
+                whenever, wherever you need it.
               </p>
               <div className="mt-1.5 flex flex-wrap gap-4">
                 <PrimaryLink href="#models">Shop the RD-1000 · $349</PrimaryLink>
