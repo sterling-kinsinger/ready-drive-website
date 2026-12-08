@@ -20,8 +20,8 @@ export const products: Product[] = [
     model: "SD-128",
     name: "Survive Stick",
     summary:
-      "10 core guides, all of Wikipedia, maps of all 50 states and a translator on a 128 GB keychain drive. Made to give.",
-    price: "Price coming soon",
+      "10 core guides, all of Wikipedia, maps of all 50 states and a translator on a 128 GB keychain drive, with a Faraday pouch. Made to give.",
+    price: "$79",
     shopifyHandle: "survive-stick-sd-128",
   },
   {

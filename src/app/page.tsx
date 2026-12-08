@@ -578,13 +578,13 @@ export default async function HomePage({
             </span>
           </div>
           <div className="order-1 flex flex-col gap-6 lg:order-2">
-            <span className="spec text-accent">SD-128 · Survive Stick</span>
+            <span className="spec text-accent">SD-128 · Survive Stick · $79</span>
             <h2 className="font-display text-[34px] leading-[1.1] md:text-5xl">
               Peace of mind for the people you love.
             </h2>
             <p className="max-w-[560px] text-lg leading-[1.6] text-ink-muted">
               A whole offline library on a keychain drive: 10 core guides, all of Wikipedia, maps
-              of all 50 states and a translator. A thoughtful gift for parents, grown
+              of all 50 states and a translator, in a water-resistant Faraday pouch. A thoughtful gift for parents, grown
               kids or the sibling who lives three states away. Every Stick comes with a Day One
               card.
             </p>
