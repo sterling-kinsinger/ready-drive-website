@@ -219,6 +219,9 @@ export default async function HomePage({
         {/* ---------- Hero ---------- */}
         <section className="relative overflow-hidden">
           <TopoLines />
+          <span className="spec-s pointer-events-none absolute right-4 bottom-3 text-ink-subtle md:right-10 lg:right-20">
+            Topo · Upper Pack River, Idaho
+          </span>
           <div className="relative mx-auto grid max-w-[1440px] items-center gap-12 px-4 py-16 md:px-10 lg:grid-cols-[1fr_520px] lg:gap-14 lg:px-20 lg:py-[104px]">
             <div className="flex flex-col gap-7">
               <span className="spec text-accent">

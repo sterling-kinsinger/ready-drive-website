@@ -22,23 +22,13 @@ export function LogoReversed({ className = "" }: { className?: string }) {
 
 /** Faint topographic contour lines. One topo field per view (brand rule). */
 export function TopoLines({ className = "" }: { className?: string }) {
-  const offsets = [0, 55, 110, 165, 220, 275, 330, 385];
+  // Real contours of the Upper Pack River valley near our shop (USGS elevation data).
+  // Loaded as a static background image so the page HTML stays light.
   return (
-    <svg
+    <div
       aria-hidden="true"
-      viewBox="0 0 1440 660"
-      preserveAspectRatio="xMidYMid slice"
-      className={`pointer-events-none absolute inset-0 h-full w-full opacity-[.16] ${className}`}
-    >
-      <g fill="none" stroke="#8fa3b3" strokeWidth="1">
-        {offsets.map((o, i) => (
-          <path
-            key={o}
-            d={`M-20 ${560 - o} C${200 + i * 10} ${480 - o} ${340 + i * 10} ${600 - o} ${560 + i * 10} ${510 - o} S${900 + i * 10} ${420 - o} ${1100 + i * 10} ${490 - o} S${1380 + i * 10} ${560 - o} 1480 ${520 - o}`}
-          />
-        ))}
-      </g>
-    </svg>
+      className={`pointer-events-none absolute inset-0 bg-[url(/brand/pack-river-topo.svg)] bg-cover bg-center opacity-[.16] ${className}`}
+    />
   );
 }
 
