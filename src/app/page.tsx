@@ -142,7 +142,7 @@ export default async function HomePage({
           <div className="relative mx-auto grid max-w-[1440px] items-center gap-12 px-4 py-16 md:px-10 lg:grid-cols-[1fr_520px] lg:gap-14 lg:px-20 lg:py-[104px]">
             <div className="flex flex-col gap-7">
               <span className="spec text-accent">
-                48.27°N 116.55°W · Est. 2026 · North Idaho
+                48.47°N 116.55°W · Est. 2026 · North Idaho
               </span>
               <h1 className="font-display text-5xl leading-none tracking-[-.01em] md:text-7xl xl:text-[84px]">
                 Knowledge that outlasts the grid.
