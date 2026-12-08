@@ -149,8 +149,8 @@ const stickVsDrive: { label: string; stick: string; drive: string }[] = [
   },
   {
     label: "Bag",
-    stick: "Water-resistant Faraday key-fob pouch",
-    drive: "Waterproof Faraday roll-top dry bag",
+    stick: "Faraday key-fob pouch",
+    drive: "Faraday bag sized for the drive",
   },
   {
     label: "Best for",
@@ -183,8 +183,8 @@ const kitContents = [
     body: "Clips onto a DeWalt 20V, Milwaukee M18 or Ryobi ONE+ battery and charges the tablet or a phone over USB. Battery not included.",
   },
   {
-    title: "A 5-liter waterproof Faraday dry bag",
-    body: "One roll-top bag holds the drive, tablet and power module together, shielded and dry.",
+    title: "A larger Faraday bag",
+    body: "One bag holds the drive, tablet and power module together, shielded from strong electrical surges.",
   },
 ];
 
@@ -192,7 +192,7 @@ const steps = [
   {
     n: "01",
     title: "Put it on the shelf",
-    body: "Keep the drive rolled up in its Faraday dry bag with your other supplies. It needs no charging. Once a year, plug it in for 15 minutes to keep the drive healthy.",
+    body: "Keep the drive closed up in its Faraday bag, in a safe, dry place with your other supplies. It needs no charging. Once a year, plug it in for 15 minutes to keep the drive healthy.",
   },
   {
     n: "02",
@@ -212,12 +212,12 @@ const faqs = [
     a: "No. Everything is stored on the drive. If the power and the cell towers are down, it still opens on a laptop or tablet.",
   },
   {
-    q: "What does the Faraday dry bag do?",
-    a: "It is a waterproof roll-top bag with a metal-fabric lining that blocks outside electrical fields. It keeps out water and dust too. It helps protect the drive from a strong electrical surge, such as one from a solar storm or an EMP. Keep the drive sealed inside it when you are not using it.",
+    q: "What does the Faraday bag do?",
+    a: "It has a metal-fabric lining that blocks outside electrical fields. It helps protect the drive from a strong electrical surge, such as one from a solar storm or an EMP. Keep the drive closed inside it when you are not using it. The bag is not made to keep out water, so store it somewhere safe and dry, like any electronics.",
   },
   {
     q: "Do I need to do anything while it sits on the shelf?",
-    a: "Yes, one small thing. Plug it in once a year for about 15 minutes and open a file or two. Like every SSD, the drive holds data best when it gets a little power now and then. Then roll it back into its dry bag. A yearly reminder date is on the Day One card.",
+    a: "Yes, one small thing. Plug it in once a year for about 15 minutes and open a file or two. Like every SSD, the drive holds data best when it gets a little power now and then. Then close it back up in its Faraday bag. A yearly reminder date is on the Day One card.",
   },
   {
     q: "Will it work with my phone?",
@@ -765,7 +765,7 @@ export default async function HomePage({
             </h2>
             <p className="max-w-[560px] text-lg leading-[1.6] text-ink-muted">
               A whole offline library on a keychain drive: 10 core guides, all of Wikipedia, maps
-              of all 50 states and a translator, in a water-resistant Faraday pouch. A thoughtful gift for parents, grown
+              of all 50 states and a translator, in a Faraday pouch. A thoughtful gift for parents, grown
               kids or the sibling who lives three states away. Every Stick comes with a Day One
               card.
             </p>
@@ -785,7 +785,7 @@ export default async function HomePage({
               </h2>
               <p className="max-w-[640px] text-lg leading-[1.6] text-ink-muted">
                 We&apos;re a small, Idaho-owned shop. Every drive is loaded with the library,
-                tested, sealed in its dry bag and signed by the person who packed it.
+                tested, closed in its Faraday bag and signed by the person who packed it.
                 If something isn&apos;t right, you can reach a real person here.
               </p>
             </div>

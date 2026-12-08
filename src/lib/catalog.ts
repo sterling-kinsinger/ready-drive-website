@@ -28,7 +28,7 @@ export const products: Product[] = [
     model: "RD-1000",
     name: "Ready Drive",
     summary:
-      "The full grid-down library on a 1 TB drive, in a waterproof Faraday dry bag.",
+      "The full grid-down library on a 1 TB drive, in a Faraday bag.",
     price: "$349",
     shopifyHandle: "ready-drive-rd-1000",
     recommended: true,
@@ -37,7 +37,7 @@ export const products: Product[] = [
     model: "PK-1",
     name: "Ready Power Kit",
     summary:
-      "The full 1 TB Ready Drive, plus a loaded tablet and a power module that runs on your DeWalt, Milwaukee or Ryobi batteries. All in a 5 L waterproof Faraday dry bag.",
+      "The full 1 TB Ready Drive, plus a loaded tablet and a power module that runs on your DeWalt, Milwaukee or Ryobi batteries. All in one larger Faraday bag.",
     price: "From $649",
     shopifyHandle: "ready-power-kit-pk-1",
   },
