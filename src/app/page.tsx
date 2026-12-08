@@ -59,7 +59,7 @@ const steps = [
   {
     n: "01",
     title: "Put it on the shelf",
-    body: "Keep the drive rolled up in its Faraday dry bag with your other supplies. It needs no charging. Plug it in once a year to check that all is well.",
+    body: "Keep the drive rolled up in its Faraday dry bag with your other supplies. It needs no charging. Once a year, plug it in for 15 minutes to keep the drive healthy.",
   },
   {
     n: "02",
@@ -81,6 +81,10 @@ const faqs = [
   {
     q: "What does the Faraday dry bag do?",
     a: "It is a waterproof roll-top bag with a metal-fabric lining that blocks outside electrical fields. It keeps out water and dust too. It helps protect the drive from a strong electrical surge, such as one from a solar storm or an EMP. Keep the drive sealed inside it when you are not using it.",
+  },
+  {
+    q: "Do I need to do anything while it sits on the shelf?",
+    a: "Yes, one small thing. Plug it in once a year for about 15 minutes and open a file or two. Like every SSD, the drive holds data best when it gets a little power now and then. Then roll it back into its dry bag. A yearly reminder date is on the Day One card.",
   },
   {
     q: "Will it work with my phone?",
