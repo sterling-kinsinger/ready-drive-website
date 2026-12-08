@@ -10,6 +10,7 @@ import {
   TopoLines,
 } from "~/components/brand";
 import { products } from "~/lib/catalog";
+import { guides, reference } from "~/lib/library";
 
 /*
  * The homepage. Each <section> below is one band of the page, top to bottom.
@@ -29,28 +30,6 @@ const specs = [
   { label: "Protection", value: "Faraday dry bag" },
   { label: "First 90 days", value: "Step-by-step" },
   { label: "Quality check", value: "By hand, in Idaho" },
-];
-
-const guides = [
-  "Clean water, day one",
-  "Food you can store and cook",
-  "Heat and cooking with propane",
-  "Fire starting basics",
-  "First aid at home",
-  "Sanitation and hygiene",
-  "Power, light and batteries",
-  "Protecting your family",
-  "Staying in touch",
-  "Family papers and money",
-];
-
-const reference = [
-  { title: "Offline encyclopedia", body: "Millions of articles you can search with no signal." },
-  { title: "Medical reference", body: "Plain-language health and first-aid references." },
-  { title: "Maps", body: "Street and topographic maps for when your phone has no service." },
-  { title: "Field manuals", body: "Public-domain military and government manuals on shelter, water and survival." },
-  { title: "Scripture", body: "King James, World English and Berean Standard Bibles, with a concordance." },
-  { title: "Classic books", body: "Hundreds of classics for teaching, reading aloud and keeping spirits up." },
 ];
 
 const batteries = ["DeWalt 20V", "Milwaukee M18", "Ryobi ONE+ 18V"];
@@ -244,33 +223,77 @@ export default async function HomePage({
 
             <div className="mt-12 grid gap-12 lg:grid-cols-2">
               <div>
-                <p className="spec-s text-graphite-muted">The 90-day plan · Stick and Drive</p>
-                <ol className="mt-4 grid border-t border-cloud-line sm:grid-cols-2">
-                  {guides.map((g, i) => (
-                    <li
-                      key={g}
-                      className="flex items-baseline gap-4 border-b border-cloud-line py-3.5 text-base"
-                    >
-                      <span className="spec text-accent-text-light">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      {g}
+                <p className="spec-s text-graphite-muted">
+                  The 12 guides · Tap any guide to see what&apos;s inside
+                </p>
+                <ul className="mt-4 border-t border-cloud-line">
+                  {guides.map((g) => (
+                    <li key={g.n} className="border-b border-cloud-line">
+                      <details className="group">
+                        <summary className="flex cursor-pointer list-none items-baseline gap-4 py-3.5 hover:text-graphite-muted [&::-webkit-details-marker]:hidden">
+                          <span className="spec text-accent-text-light">
+                            {String(g.n).padStart(2, "0")}
+                          </span>
+                          <span className="flex-1 font-medium">{g.title}</span>
+                          {g.fullOnly && (
+                            <span className="spec-s rounded-sm bg-graphite px-1.5 py-0.5 text-[10px] text-cloud">
+                              Full drive
+                            </span>
+                          )}
+                          <span
+                            aria-hidden="true"
+                            className="spec text-graphite-muted transition-transform group-open:rotate-45"
+                          >
+                            +
+                          </span>
+                        </summary>
+                        <div className="pb-5 pl-10 text-[15px] leading-[1.6]">
+                          <p className="text-graphite-muted">{g.summary}</p>
+                          <ul className="mt-3 list-disc space-y-1 pl-5">
+                            {g.covers.map((c) => (
+                              <li key={c}>{c}</li>
+                            ))}
+                          </ul>
+                          <p className="spec-s mt-3 text-graphite-subtle">Built from: {g.sources}</p>
+                        </div>
+                      </details>
                     </li>
                   ))}
-                </ol>
+                </ul>
+                <p className="mt-4 text-[15px] text-graphite-muted">
+                  Guides 1 to 10 are on every Survive Stick and Survive Drive. Guides 11 and 12 are
+                  on the full drive.
+                </p>
               </div>
               <div>
-                <p className="spec-s text-graphite-muted">The reference shelf · Full drive</p>
-                <dl className="mt-4 grid gap-px border border-cloud-line bg-cloud-line sm:grid-cols-2">
+                <p className="spec-s text-graphite-muted">
+                  The reference shelf · Full drive · Tap to open
+                </p>
+                <div className="mt-4 grid gap-px border border-cloud-line bg-cloud-line sm:grid-cols-2">
                   {reference.map((r) => (
-                    <div key={r.title} className="bg-cloud-raised p-5">
-                      <dt className="font-bold">{r.title}</dt>
-                      <dd className="mt-1 text-[15px] leading-[1.55] text-graphite-muted">
-                        {r.body}
-                      </dd>
-                    </div>
+                    <details key={r.title} className="group bg-cloud-raised p-5">
+                      <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                        <span className="flex items-baseline justify-between gap-3">
+                          <span className="font-bold">{r.title}</span>
+                          <span
+                            aria-hidden="true"
+                            className="spec text-graphite-muted transition-transform group-open:rotate-45"
+                          >
+                            +
+                          </span>
+                        </span>
+                        <span className="mt-1 block text-[15px] leading-[1.55] text-graphite-muted">
+                          {r.summary}
+                        </span>
+                      </summary>
+                      <ul className="mt-3 list-disc space-y-1 pl-5 text-[15px] leading-[1.55]">
+                        {r.details.map((d) => (
+                          <li key={d}>{d}</li>
+                        ))}
+                      </ul>
+                    </details>
                   ))}
-                </dl>
+                </div>
               </div>
             </div>
           </div>
