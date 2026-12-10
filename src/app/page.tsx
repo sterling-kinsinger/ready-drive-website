@@ -355,7 +355,7 @@ export default async function HomePage({
                 }`}
               >
                 <span className="spec inline-flex items-center gap-2 text-accent">
-                  <Mark className="size-5" />
+                  <Mark className="size-10" />
                   {p.model}
                   {p.recommended ? " · Recommended" : ""}
                 </span>
@@ -377,7 +377,7 @@ export default async function HomePage({
         {/* ---------- Stick vs Drive ---------- */}
         <section id="compare" className="scroll-mt-4 border-t border-line">
           <div className="mx-auto max-w-[1440px] px-4 py-16 md:px-10 lg:px-20 lg:py-[72px]">
-            <span className="spec inline-flex items-center gap-2.5 text-accent"><Mark className="size-6" />RD-128 vs RD-1000</span>
+            <span className="spec inline-flex items-center gap-3 text-accent"><Mark className="size-11" />RD-128 vs RD-1000</span>
             <h2 className="mt-3 font-display text-[34px] leading-[1.1] md:text-5xl">
               Stick or Drive? Here&apos;s what you get.
             </h2>
@@ -413,11 +413,11 @@ export default async function HomePage({
                     </th>
                     <th scope="col" className="w-[33%] py-4 pr-6 align-bottom">
                       <span className="spec-s block font-normal text-ink-subtle">RD-128</span>
-                      <span className="inline-flex items-center gap-2 font-semiwide text-xl font-extrabold"><Mark className="size-6" />Ready Stick</span>
+                      <span className="inline-flex items-center gap-2 font-semiwide text-xl font-extrabold"><Mark className="size-10" />Ready Stick</span>
                     </th>
                     <th scope="col" className="py-4 align-bottom">
                       <span className="spec-s block font-normal text-accent">RD-1000 · Recommended</span>
-                      <span className="inline-flex items-center gap-2 font-semiwide text-xl font-extrabold"><Mark className="size-6" />Ready Drive</span>
+                      <span className="inline-flex items-center gap-2 font-semiwide text-xl font-extrabold"><Mark className="size-10" />Ready Drive</span>
                     </th>
                   </tr>
                 </thead>
@@ -459,7 +459,7 @@ export default async function HomePage({
         <section id="library" className="on-cloud scroll-mt-4 bg-cloud text-graphite">
           <div className="mx-auto max-w-[1440px] px-4 py-16 md:px-10 lg:px-20 lg:py-[72px]">
             <div className="flex flex-col gap-4 md:flex-row md:items-baseline md:justify-between">
-              <h2 className="font-display text-[34px] leading-[1.1] md:text-5xl">The Library</h2>
+              <h2 className="flex items-center gap-4 font-display text-[34px] leading-[1.1] md:text-5xl"><Mark tone="light" className="size-11 md:size-14" />The Ready Drive Library</h2>
               <p className="spec text-graphite-muted">What&apos;s on every drive</p>
             </div>
             <p className="mt-6 max-w-[720px] text-xl leading-[1.6] text-graphite-muted">
@@ -698,7 +698,7 @@ export default async function HomePage({
         <section id="power-kit" className="scroll-mt-4 border-y border-line bg-surface-band">
           <div className="mx-auto grid max-w-[1440px] gap-12 px-4 py-16 md:px-10 lg:grid-cols-2 lg:p-20">
             <div className="flex flex-col gap-6">
-              <span className="spec inline-flex items-center gap-2.5 text-accent"><Mark className="size-6" />PK-1 · Power Kit</span>
+              <span className="spec inline-flex items-center gap-3 text-accent"><Mark className="size-11" />PK-1 · Power Kit</span>
               <h2 className="font-display text-[34px] leading-[1.1] md:text-5xl">
                 Runs on the batteries already in your garage.
               </h2>
@@ -752,7 +752,7 @@ export default async function HomePage({
             {/* Placeholder drawing of the keychain stick until photos exist */}
             <div className="flex items-center gap-0">
               <div className="h-24 w-64 rounded-l-[18px] rounded-r-md border-[7px] border-gunmetal bg-[#1d2024] px-5 py-3.5 shadow-[0_20px_40px_rgba(0,0,0,.5)]">
-                <p className="flex items-center gap-2 font-wide text-[17px] font-extrabold tracking-[.08em]"><Mark className="size-5" />READY DRIVE</p>
+                <p className="flex items-center gap-2 font-wide text-[17px] font-extrabold tracking-[.08em]"><Mark className="size-7" />READY DRIVE</p>
                 <p className="spec-s mt-2.5 text-ink-subtle">RD-128 · 128 GB</p>
               </div>
               <div className="h-11 w-9 rounded-r-sm bg-[#8d969e]" />
@@ -762,7 +762,7 @@ export default async function HomePage({
             </span>
           </div>
           <div className="order-1 flex flex-col gap-6 lg:order-2">
-            <span className="spec inline-flex items-center gap-2.5 text-accent"><Mark className="size-6" />RD-128 · Ready Stick · $69</span>
+            <span className="spec inline-flex items-center gap-3 text-accent"><Mark className="size-11" />RD-128 · Ready Stick · $69</span>
             <h2 className="font-display text-[34px] leading-[1.1] md:text-5xl">
               Peace of mind for the people you love.
             </h2>
@@ -782,7 +782,7 @@ export default async function HomePage({
         <section id="our-shop" className="relative scroll-mt-4 overflow-hidden border-t border-line">
           <div className="relative mx-auto grid max-w-[1440px] gap-12 px-4 py-16 md:px-10 lg:grid-cols-[1fr_420px] lg:p-20">
             <div className="flex flex-col gap-6">
-              <span className="spec inline-flex items-center gap-2.5 text-accent"><Mark className="size-6" />Our shop · North Idaho</span>
+              <span className="spec inline-flex items-center gap-3 text-accent"><Mark className="size-11" />Our shop · North Idaho</span>
               <h2 className="font-display text-[34px] leading-[1.1] md:text-5xl">
                 Loaded, tested and packed in North Idaho.
               </h2>
@@ -793,7 +793,7 @@ export default async function HomePage({
               </p>
             </div>
             <div className="flex flex-col items-center gap-6 lg:items-end">
-              <Seal className="size-36" />
+              <Seal className="h-44 w-auto" />
               <div className="flex max-w-full flex-col items-start gap-5 rounded-md bg-canvas p-6 sm:flex-row sm:items-center sm:p-8">
                 <span className="spec border-[1.5px] border-cloud px-3.5 py-2.5 leading-[1.6] whitespace-nowrap text-cloud">
                   RD-1000

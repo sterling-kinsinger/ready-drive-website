@@ -44,20 +44,47 @@ export function LogoWithTagline({ size = "md" }: { size?: "md" | "lg" }) {
   );
 }
 
-/** The hex-and-arrow mark, for dark backgrounds. Inline so it can sit inside text. */
-export function Mark({ className = "" }: { className?: string }) {
+/** The hex-and-arrow mark. `tone="light"` draws it for light backgrounds. */
+export function Mark({ className = "", tone = "dark" }: { className?: string; tone?: "dark" | "light" }) {
   return (
     <svg viewBox="0 0 30 30" aria-hidden="true" className={`inline-block shrink-0 ${className}`}>
-      <path d="M15 2 L28 9.5 L28 20.5 L15 28 L2 20.5 L2 9.5 Z" fill="none" stroke="#E9ECEE" strokeWidth="1.8" />
+      <path
+        d="M15 2 L28 9.5 L28 20.5 L15 28 L2 20.5 L2 9.5 Z"
+        fill="none"
+        stroke={tone === "light" ? "#111315" : "#E9ECEE"}
+        strokeWidth="1.8"
+      />
       <path d="M15 7 L20.5 18.5 L15 15.8 L9.5 18.5 Z" fill="#FFB000" />
     </svg>
   );
 }
 
-/** The round Ready Drive seal (amber line art). */
+/** The Ready Drive seal, in the same hex shape as the mark. */
 export function Seal({ className = "" }: { className?: string }) {
   return (
-    <Image src="/brand/ready-drive-seal.svg" alt="Ready Drive seal" width={150} height={150} className={className} />
+    <svg viewBox="0 0 160 170" role="img" aria-label="Ready Drive seal, est. 2026, North Idaho" className={className}>
+      <path d="M80 4 L154 46 L154 124 L80 166 L6 124 L6 46 Z" fill="none" stroke="#FFB000" strokeWidth="2.5" />
+      <path d="M80 15 L144 52 L144 118 L80 155 L16 118 L16 52 Z" fill="none" stroke="#FFB000" strokeWidth="1" />
+      <path d="M80 38 L98 78 L80 69 L62 78 Z" fill="#FFB000" />
+      <text
+        x="80"
+        y="104"
+        textAnchor="middle"
+        fill="#FFB000"
+        style={{ font: "800 11.5px var(--font-archivo), sans-serif", fontStretch: "125%", letterSpacing: ".05em" }}
+      >
+        READY DRIVE
+      </text>
+      <text
+        x="80"
+        y="120"
+        textAnchor="middle"
+        fill="#FFB000"
+        style={{ font: "600 6.5px var(--font-jetbrains), monospace", letterSpacing: ".1em" }}
+      >
+        EST. 2026 · NORTH IDAHO
+      </text>
+    </svg>
   );
 }
 
