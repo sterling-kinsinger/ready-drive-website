@@ -114,19 +114,19 @@ const compareRows: { label: string; stick: string; drive: string; kit: string }[
     label: "Storage",
     stick: "128 GB keychain stick",
     drive: "1 TB rugged SSD, about 8 times the room, and much faster to open and search",
-    kit: "The same 1 TB Ready Drive",
+    kit: "1 TB rugged SSD, about 8 times the room, and much faster to open and search",
   },
   {
     label: "Beginner guides",
     stick: "10 core guides: water, food, first aid, power, protection and more",
     drive: "All 13, adding growing and preserving food, long-term water and medicine, and living off the land",
-    kit: "All 13",
+    kit: "All 13, adding growing and preserving food, long-term water and medicine, and living off the land",
   },
   {
     label: "Wikipedia",
     stick: "More than 7 million articles, text only",
     drive: "Every article with all its pictures, maps and diagrams",
-    kit: "Every article with pictures",
+    kit: "Every article with all its pictures, maps and diagrams",
   },
   {
     label: "Maps",
@@ -144,7 +144,7 @@ const compareRows: { label: string; stick: string; drive: string; kit: string }[
     label: "Hunting, foraging and homestead",
     stick: "Not included",
     drive: "Living off the land library: hunting, fishing, trapping, butchering, root cellaring, wild edibles, plus the USDA farm and garden archive",
-    kit: "The full living off the land library and USDA archive",
+    kit: "Living off the land library: hunting, fishing, trapping, butchering, root cellaring, wild edibles, plus the USDA farm and garden archive",
   },
   {
     label: "Translator",
