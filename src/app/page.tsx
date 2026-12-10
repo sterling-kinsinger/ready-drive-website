@@ -794,7 +794,7 @@ export default async function HomePage({
             </div>
             <div className="flex flex-col items-center gap-6 lg:items-end">
               <Seal className="size-36" />
-              <div className="flex items-center gap-5 rounded-md bg-canvas p-8">
+              <div className="flex max-w-full flex-col items-start gap-5 rounded-md bg-canvas p-6 sm:flex-row sm:items-center sm:p-8">
                 <span className="spec border-[1.5px] border-cloud px-3.5 py-2.5 leading-[1.6] whitespace-nowrap text-cloud">
                   RD-1000
                   <br />

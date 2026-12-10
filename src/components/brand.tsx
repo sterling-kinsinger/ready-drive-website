@@ -82,7 +82,7 @@ export function QcTag({ className = "" }: { className?: string }) {
       <span className="spec-s text-[11px] tracking-[.2em] text-graphite-muted">
         Packed + tested by
       </span>
-      <span className="font-handwriting pt-1 text-[22px] leading-[1.6]">Sterling</span>
+      <span className="font-handwriting pt-1 text-[22px] leading-[1.6] whitespace-nowrap">Sterling K.</span>
     </div>
   );
 }
