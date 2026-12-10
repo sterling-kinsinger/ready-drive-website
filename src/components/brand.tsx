@@ -38,16 +38,16 @@ export function QcTag({ className = "" }: { className?: string }) {
     <div
       className={`inline-flex flex-col gap-0.5 rounded-sm bg-cloud px-4 py-2.5 text-graphite ${className}`}
     >
-      <span className="spec-s text-[9px] tracking-[.2em] text-graphite-muted">
+      <span className="spec-s text-[11px] tracking-[.2em] text-graphite-muted">
         Packed + tested by
       </span>
-      <span className="font-signature text-lg italic">[Packer&apos;s signature]</span>
+      <span className="font-signature text-xl italic">[Packer&apos;s signature]</span>
     </div>
   );
 }
 
 /**
- * Drawing of the RD-1000 and its roll-top Faraday dry bag, with shading and
+ * Drawing of the RD-1000 and its Faraday bag, with shading and
  * fabric texture. Ours entirely (no third-party photos). Replace with real
  * product photos once they exist.
  */
@@ -58,7 +58,7 @@ export function DriveIllustration() {
         viewBox="0 0 520 480"
         className="absolute inset-0 h-full w-full"
         role="img"
-        aria-label="The Ready Drive RD-1000 in front of its black roll-top Faraday dry bag"
+        aria-label="The Ready Drive RD-1000 in front of its black Faraday bag"
       >
         <defs>
           <filter id="rd-fabric" x="0" y="0" width="100%" height="100%">
@@ -133,36 +133,34 @@ export function DriveIllustration() {
           <path d="M74 126 C70 210 68 310 71 408" stroke="#000" strokeOpacity=".5" strokeWidth="3" fill="none" />
           <path d="M340 126 C344 210 346 310 343 408" stroke="#000" strokeOpacity=".5" strokeWidth="3" fill="none" />
 
-          {/* Roll-top: three folds */}
-          <rect x="62" y="96" width="290" height="30" rx="13" fill="url(#rd-roll)" />
-          <rect x="60" y="72" width="294" height="30" rx="13" fill="url(#rd-roll)" />
-          <rect x="64" y="50" width="286" height="28" rx="12" fill="url(#rd-roll)" />
-          <path d="M76 101 H340 M74 77 H342" stroke="#000" strokeOpacity=".55" strokeWidth="2" />
-          <path d="M80 54 H334" stroke="#fff" strokeOpacity=".12" strokeWidth="1.5" strokeLinecap="round" />
-
-          {/* Side straps and buckles */}
-          <g fill="#0a0b0c" stroke="#3a4046" strokeWidth="1">
-            <rect x="52" y="60" width="16" height="70" rx="3" />
-            <rect x="346" y="60" width="16" height="70" rx="3" />
-          </g>
-          <g fill="#1f2326" stroke="#4a5158" strokeWidth="1.2">
-            <rect x="48" y="118" width="24" height="30" rx="4" />
-            <rect x="342" y="118" width="24" height="30" rx="4" />
-          </g>
-          <path d="M53 128 H67 M53 136 H67 M347 128 H361 M347 136 H361" stroke="#5d656c" strokeWidth="1.5" />
+          {/* Fold-over flap that closes the bag */}
+          <path
+            d="M66 108 Q66 96 80 96 L334 96 Q348 96 348 108 L348 168 Q348 180 334 180 L80 180 Q66 180 66 168 Z"
+            fill="url(#rd-roll)"
+            filter="url(#rd-fabric)"
+          />
+          <path d="M80 100 H334" stroke="#fff" strokeOpacity=".12" strokeWidth="1.5" strokeLinecap="round" />
+          <path
+            d="M76 108 V166 Q76 172 82 172 L332 172 Q338 172 338 166 V108"
+            fill="none"
+            stroke="#5d656c"
+            strokeOpacity=".5"
+            strokeDasharray="4 3"
+          />
+          <path d="M70 182 H344" stroke="#000" strokeOpacity=".6" strokeWidth="3" />
 
           {/* Sewn canvas tag */}
-          <g transform="translate(96 156) rotate(-1.5)">
-            <rect width="132" height="34" rx="2" fill="#8c7550" />
-            <rect x="4" y="4" width="124" height="26" rx="1" fill="none" stroke="#c9b48a" strokeDasharray="3 3" strokeOpacity=".7" />
+          <g transform="translate(80 206) rotate(-1.5)">
+            <rect width="92" height="34" rx="2" fill="#8c7550" />
+            <rect x="4" y="4" width="84" height="26" rx="1" fill="none" stroke="#c9b48a" strokeDasharray="3 3" strokeOpacity=".7" />
             <text
-              x="66"
+              x="46"
               y="21.5"
               textAnchor="middle"
               fill="#1c1608"
-              style={{ font: "600 9.5px var(--font-mono), monospace", letterSpacing: ".18em" }}
+              style={{ font: "600 9px var(--font-mono), monospace", letterSpacing: ".12em" }}
             >
-              FARADAY DRY BAG
+              FARADAY BAG
             </text>
           </g>
         </g>
@@ -229,7 +227,7 @@ export function DriveIllustration() {
         </g>
       </svg>
       <QcTag className="absolute bottom-[3%] left-[10%] -rotate-[4deg]" />
-      <span className="spec-s absolute top-0 right-0 text-[10px] text-[#5d656c]">
+      <span className="spec-s absolute top-0 right-0 text-[12px] text-[#5d656c]">
         Illustration · replace with photo
       </span>
     </div>
@@ -237,7 +235,7 @@ export function DriveIllustration() {
 }
 
 const buttonBase =
-  "inline-flex items-center justify-center rounded-sm px-7 py-4 text-base leading-tight font-extrabold transition-colors";
+  "inline-flex items-center justify-center rounded-sm px-7 py-4 text-lg leading-tight font-extrabold transition-colors";
 
 export function PrimaryLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (

@@ -14,8 +14,8 @@
   --color-line: #262a2e;
   --color-line-strong: #6b737a;
   --color-ink: #e9ecee;
-  --color-ink-muted: #aab1b8;
-  --color-ink-subtle: #8d969e;
+  --color-ink-muted: #bcc3c9;
+  --color-ink-subtle: #9aa3ab;
 
   /* Cloud ground (long reading sections) */
   --color-cloud: #e9ecee;
@@ -24,7 +24,7 @@
   --color-cloud-line: #c9ced2;
   --color-cloud-line-strong: #7a828a;
   --color-graphite: #111315;
-  --color-graphite-muted: #555c63;
+  --color-graphite-muted: #474d53;
   --color-graphite-subtle: #5d656c;
 
   /* Signal and craft colors */
@@ -53,6 +53,8 @@
     background: var(--color-surface);
     color: var(--color-ink);
     font-family: var(--font-sans);
+    font-size: 18px;
+    line-height: 1.55;
     -webkit-font-smoothing: antialiased;
   }
   :focus-visible {
@@ -73,14 +75,14 @@
 /* Instrument voice: specs, model numbers, coordinates. Always uppercase. */
 @utility spec {
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.4;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 @utility spec-s {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.4;
   letter-spacing: 0.1em;
   text-transform: uppercase;

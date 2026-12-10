@@ -149,8 +149,8 @@ const stickVsDrive: { label: string; stick: string; drive: string }[] = [
   },
   {
     label: "Bag",
-    stick: "Water-resistant Faraday key-fob pouch",
-    drive: "Waterproof Faraday roll-top dry bag",
+    stick: "Faraday key-fob pouch",
+    drive: "Faraday bag sized for the drive",
   },
   {
     label: "Best for",
@@ -183,8 +183,8 @@ const kitContents = [
     body: "Clips onto a DeWalt 20V, Milwaukee M18 or Ryobi ONE+ battery and charges the tablet or a phone over USB. Battery not included.",
   },
   {
-    title: "A 5-liter waterproof Faraday dry bag",
-    body: "One roll-top bag holds the drive, tablet and power module together, shielded and dry.",
+    title: "A larger Faraday bag",
+    body: "One bag holds the drive, tablet and power module together, shielded from strong electrical surges.",
   },
 ];
 
@@ -192,7 +192,7 @@ const steps = [
   {
     n: "01",
     title: "Put it on the shelf",
-    body: "Keep the drive rolled up in its Faraday dry bag with your other supplies. It needs no charging. Once a year, plug it in for 15 minutes to keep the drive healthy.",
+    body: "Keep the drive closed up in its Faraday bag, in a safe, dry place with your other supplies. It needs no charging. Once a year, plug it in for 15 minutes to keep the drive healthy.",
   },
   {
     n: "02",
@@ -212,12 +212,12 @@ const faqs = [
     a: "No. Everything is stored on the drive. If the power and the cell towers are down, it still opens on a laptop or tablet.",
   },
   {
-    q: "What does the Faraday dry bag do?",
-    a: "It is a waterproof roll-top bag with a metal-fabric lining that blocks outside electrical fields. It keeps out water and dust too. It helps protect the drive from a strong electrical surge, such as one from a solar storm or an EMP. Keep the drive sealed inside it when you are not using it.",
+    q: "What does the Faraday bag do?",
+    a: "It has a metal-fabric lining that blocks outside electrical fields. It helps protect the drive from a strong electrical surge, such as one from a solar storm or an EMP. Keep the drive closed inside it when you are not using it. The bag is not made to keep out water, so store it somewhere safe and dry, like any electronics.",
   },
   {
     q: "Do I need to do anything while it sits on the shelf?",
-    a: "Yes, one small thing. Plug it in once a year for about 15 minutes and open a file or two. Like every SSD, the drive holds data best when it gets a little power now and then. Then roll it back into its dry bag. A yearly reminder date is on the Day One card.",
+    a: "Yes, one small thing. Plug it in once a year for about 15 minutes and open a file or two. Like every SSD, the drive holds data best when it gets a little power now and then. Then close it back up in its Faraday bag. A yearly reminder date is on the Day One card.",
   },
   {
     q: "Will it work with my phone?",
@@ -260,7 +260,7 @@ export default async function HomePage({
           <Link href="/" aria-label="Ready Drive home">
             <LogoReversed className="h-7 w-auto md:h-8" />
           </Link>
-          <nav aria-label="Main" className="hidden gap-8 text-[15px] text-ink-muted md:flex">
+          <nav aria-label="Main" className="hidden gap-8 text-[18px] text-ink-muted md:flex">
             {navLinks.map((l) => (
               <a key={l.href} href={l.href} className="hover:text-ink">
                 {l.label}
@@ -269,7 +269,7 @@ export default async function HomePage({
           </nav>
           <a
             href="#models"
-            className="rounded-sm border-[1.5px] border-accent px-[18px] py-2.5 text-sm font-bold hover:bg-accent hover:text-on-accent"
+            className="rounded-sm border-[1.5px] border-accent px-[18px] py-2.5 text-base font-bold hover:bg-accent hover:text-on-accent"
           >
             Shop
           </a>
@@ -291,7 +291,7 @@ export default async function HomePage({
               <h1 className="font-display text-5xl leading-none tracking-[-.01em] md:text-7xl xl:text-[84px]">
                 Knowledge that outlasts the grid.
               </h1>
-              <p className="max-w-[560px] text-lg leading-[1.55] text-ink-muted md:text-xl">
+              <p className="max-w-[560px] text-xl leading-[1.55] text-ink-muted md:text-xl">
                 Field-tested survival knowledge on a rugged drive, sealed in a Faraday bag. No
                 internet, no cell towers, no subscription. Ready whenever, wherever you need it.
               </p>
@@ -299,7 +299,7 @@ export default async function HomePage({
                 <PrimaryLink href="#models">Shop the RD-1000 · $349</PrimaryLink>
                 <OutlineLink href="#compare">What&apos;s inside</OutlineLink>
               </div>
-              <a href="#gift" className="group -mt-2 self-start text-[15px] text-ink-muted hover:text-ink">
+              <a href="#gift" className="group -mt-2 self-start text-[18px] text-ink-muted hover:text-ink">
                 Or start with the <span className="font-bold text-ink">Ready Stick · $69</span>, the
                 keychain version made for gifts{" "}
                 <span aria-hidden="true" className="text-accent transition-transform group-hover:translate-x-0.5">
@@ -357,7 +357,7 @@ export default async function HomePage({
                   {p.recommended ? " · Recommended" : ""}
                 </span>
                 <h3 className="font-semiwide text-[28px] leading-tight font-extrabold">{p.name}</h3>
-                <p className="text-[15px] leading-[1.55] text-ink-muted">{p.summary}</p>
+                <p className="text-[18px] leading-[1.55] text-ink-muted">{p.summary}</p>
                 <span className="mt-2 text-xl font-bold">{p.price}</span>
                 <div className="mt-auto pt-4">
                   <BuyButton
@@ -378,7 +378,7 @@ export default async function HomePage({
             <h2 className="mt-3 font-display text-[34px] leading-[1.1] md:text-5xl">
               Stick or Drive? Here&apos;s what you get.
             </h2>
-            <p className="mt-5 max-w-[720px] text-lg leading-[1.6] text-ink-muted">
+            <p className="mt-5 max-w-[720px] text-xl leading-[1.6] text-ink-muted">
               The Ready Stick carries the essentials for a few days to a few months. The Ready
               Drive carries the whole library for the long haul: every picture, every map layer,
               more than 70,000 books and the skills to live off the land.
@@ -388,7 +388,7 @@ export default async function HomePage({
               {stickVsDrive.map((row) => (
                 <dl key={row.label} className="border-b border-line py-4">
                   <dt className="spec-s text-ink-subtle">{row.label}</dt>
-                  <dd className="mt-2 grid grid-cols-[64px_1fr] gap-x-3 gap-y-1.5 text-[15px] leading-[1.5]">
+                  <dd className="mt-2 grid grid-cols-[64px_1fr] gap-x-3 gap-y-1.5 text-[18px] leading-[1.5]">
                     <span className="spec-s pt-0.5 text-ink-subtle">Stick</span>
                     <span className="text-ink-muted">{row.stick}</span>
                     <span className="spec-s pt-0.5 text-accent">Drive</span>
@@ -402,7 +402,7 @@ export default async function HomePage({
               </div>
             </div>
             <div className="mt-10 hidden md:block">
-              <table className="w-full border-collapse text-left text-[15px]">
+              <table className="w-full border-collapse text-left text-[18px]">
                 <thead>
                   <tr className="border-b border-line-strong">
                     <th scope="col" className="w-[22%] py-4 pr-4 align-bottom">
@@ -442,7 +442,7 @@ export default async function HomePage({
                 </tfoot>
               </table>
             </div>
-            <p className="mt-6 text-[15px] text-ink-muted">
+            <p className="mt-6 text-[18px] text-ink-muted">
               Want to see each item? Open{" "}
               <a href="#library" className="text-ink underline decoration-accent underline-offset-4 hover:text-accent">
                 The Library
@@ -459,7 +459,7 @@ export default async function HomePage({
               <h2 className="font-display text-[34px] leading-[1.1] md:text-5xl">The Library</h2>
               <p className="spec text-graphite-muted">What&apos;s on every drive</p>
             </div>
-            <p className="mt-6 max-w-[720px] text-lg leading-[1.6] text-graphite-muted">
+            <p className="mt-6 max-w-[720px] text-xl leading-[1.6] text-graphite-muted">
               Nobody can predict the next outage. You can decide what you&apos;ll know when it
               comes. Every drive starts with a 90-day plan in plain English, beginning with
               clean water on day one.
@@ -480,7 +480,7 @@ export default async function HomePage({
                           </span>
                           <span className="flex-1 font-medium">{g.title}</span>
                           {g.fullOnly && (
-                            <span className="spec-s rounded-sm bg-graphite px-1.5 py-0.5 text-[10px] text-cloud">
+                            <span className="spec-s rounded-sm bg-graphite px-1.5 py-0.5 text-[12px] text-cloud">
                               Full drive
                             </span>
                           )}
@@ -491,7 +491,7 @@ export default async function HomePage({
                             +
                           </span>
                         </summary>
-                        <div className="pb-5 pl-10 text-[15px] leading-[1.6]">
+                        <div className="pb-5 pl-10 text-[18px] leading-[1.6]">
                           <p className="text-graphite-muted">{g.summary}</p>
                           <ul className="mt-3 list-disc space-y-1 pl-5">
                             {g.covers.map((c) => (
@@ -504,7 +504,7 @@ export default async function HomePage({
                     </li>
                   ))}
                 </ul>
-                <p className="mt-4 text-[15px] text-graphite-muted">
+                <p className="mt-4 text-[18px] text-graphite-muted">
                   Guides 1 to 10 are on every Ready Stick and Ready Drive, ready to print. Guides 11 to 13 are on the full drive.
                 </p>
               </div>
@@ -525,11 +525,11 @@ export default async function HomePage({
                             +
                           </span>
                         </span>
-                        <span className="mt-1 block text-[15px] leading-[1.55] text-graphite-muted">
+                        <span className="mt-1 block text-[18px] leading-[1.55] text-graphite-muted">
                           {r.summary}
                         </span>
                       </summary>
-                      <div className="mt-3 text-[15px] leading-[1.55]">
+                      <div className="mt-3 text-[18px] leading-[1.55]">
                         {r.both.length > 0 && (
                           <>
                             <p className="spec-s text-graphite-subtle">On every drive</p>
@@ -571,7 +571,7 @@ export default async function HomePage({
               </h2>
               <p className="spec text-ink-subtle">Preview · try it</p>
             </div>
-            <p className="mt-5 max-w-[720px] text-lg leading-[1.6] text-ink-muted">
+            <p className="mt-5 max-w-[720px] text-xl leading-[1.6] text-ink-muted">
               Type what&apos;s happening and get plain steps, with the source to back them up.
               Find your way when the car&apos;s navigation has no service. Talk with a neighbor
               who speaks Spanish, or send a message in Morse code.
@@ -584,7 +584,7 @@ export default async function HomePage({
 
             <h3 className="mt-16 font-semiwide text-2xl font-extrabold">Why a drive?</h3>
             <div className="mt-5 overflow-x-auto">
-              <table className="w-full min-w-[560px] border-collapse text-left text-[15px]">
+              <table className="w-full min-w-[560px] border-collapse text-left text-[18px]">
                 <thead>
                   <tr className="border-b border-line-strong">
                     <th scope="col" className="spec-s py-3 pr-4 font-normal text-ink-subtle">
@@ -624,7 +624,7 @@ export default async function HomePage({
             <h2 className="font-display text-[34px] leading-[1.1] md:text-5xl">
               Made for anywhere without a signal.
             </h2>
-            <p className="mt-5 max-w-[720px] text-lg leading-[1.6] text-ink-muted">
+            <p className="mt-5 max-w-[720px] text-xl leading-[1.6] text-ink-muted">
               You don&apos;t need a disaster to lose your signal. A lot of good country has none.
               Keep a Ready Stick wherever you go, and a Ready Drive wherever you live.
             </p>
@@ -633,14 +633,14 @@ export default async function HomePage({
                 <article key={u.tag} className="flex flex-col gap-2 bg-surface-raised p-6">
                   <span className="spec-s text-accent">{u.tag}</span>
                   <h3 className="font-semiwide text-xl leading-tight font-extrabold">{u.title}</h3>
-                  <p className="text-[15px] leading-[1.55] text-ink-muted">{u.body}</p>
+                  <p className="text-[18px] leading-[1.55] text-ink-muted">{u.body}</p>
                   <span className="spec-s mt-auto pt-3 text-ink-subtle">Best pick · {u.pick}</span>
                 </article>
               ))}
             </div>
             <div className="mt-6 flex flex-col gap-3 rounded-md border border-accent bg-surface-raised p-6 md:flex-row md:items-center md:gap-8 md:p-8">
               <span className="spec shrink-0 text-accent">Backup for your GPS</span>
-              <p className="text-[15px] leading-[1.6] text-ink-muted">
+              <p className="text-[18px] leading-[1.6] text-ink-muted">
                 Handheld GPS dead? Boat plotter or car screen gone dark? Your phone&apos;s own GPS
                 still works with no cell signal. Download your state&apos;s map to your phone ahead of
                 time and you can still find your way home.
@@ -671,17 +671,17 @@ export default async function HomePage({
           <div className="mt-10 flex flex-col gap-4 rounded-md border border-line bg-surface-raised p-6 md:flex-row md:items-center md:justify-between md:p-8">
             <div className="flex flex-col gap-2">
               <span className="spec-s text-ink-subtle">Works with</span>
-              <p className="font-semiwide text-lg font-extrabold md:text-xl">
+              <p className="font-semiwide text-xl font-extrabold md:text-xl">
                 Windows · Mac · Android · iPhone 15 and newer · iPad
               </p>
-              <p className="text-[15px] leading-[1.55] text-ink-muted">
+              <p className="text-[18px] leading-[1.55] text-ink-muted">
                 Fits USB-C and regular USB ports. Older iPhones need a Lightning adapter,
                 available at checkout.
               </p>
             </div>
             <div className="flex flex-col gap-2 md:max-w-[380px]">
               <span className="spec-s text-accent">Before you need it</span>
-              <p className="text-[15px] leading-[1.55] text-ink-muted">
+              <p className="text-[18px] leading-[1.55] text-ink-muted">
                 Computers run everything straight from the drive. Phones and tablets can&apos;t
                 load maps from a USB drive, so while you still have internet, install the free
                 Organic Maps app and download your state&apos;s map. iPhone and iPad: also
@@ -699,7 +699,7 @@ export default async function HomePage({
               <h2 className="font-display text-[34px] leading-[1.1] md:text-5xl">
                 Runs on the batteries already in your garage.
               </h2>
-              <p className="max-w-[560px] text-lg leading-[1.6] text-ink-muted">
+              <p className="max-w-[560px] text-xl leading-[1.6] text-ink-muted">
                 Everything in the Ready Drive, plus a screen to read it on and a power module
                 that runs on the tool batteries you already own. Pick your platform at checkout.
               </p>
@@ -708,8 +708,8 @@ export default async function HomePage({
                 <ul className="mt-3 grid border-t border-line">
                   {kitContents.map((item) => (
                     <li key={item.title} className="flex flex-col gap-1 border-b border-line py-4">
-                      <span className="font-semiwide text-lg font-extrabold">{item.title}</span>
-                      <span className="text-[15px] leading-[1.55] text-ink-muted">{item.body}</span>
+                      <span className="font-semiwide text-xl font-extrabold">{item.title}</span>
+                      <span className="text-[18px] leading-[1.55] text-ink-muted">{item.body}</span>
                     </li>
                   ))}
                 </ul>
@@ -735,7 +735,7 @@ export default async function HomePage({
                   <span className="spec">Coming</span>
                 </li>
               </ul>
-              <p className="mt-4 text-sm text-ink-subtle">
+              <p className="mt-4 text-base text-ink-subtle">
                 Brand names belong to their owners. Ready Drive is not affiliated with any tool
                 maker.
               </p>
@@ -749,12 +749,12 @@ export default async function HomePage({
             {/* Placeholder drawing of the keychain stick until photos exist */}
             <div className="flex items-center gap-0">
               <div className="h-16 w-44 rounded-l-[14px] rounded-r-md border-[6px] border-gunmetal bg-[#1d2024] px-4 py-2.5">
-                <p className="font-wide text-[11px] font-extrabold tracking-[.08em]">READY DRIVE</p>
-                <p className="spec-s mt-1.5 text-[9px] text-ink-subtle">RD-128 · 128 GB</p>
+                <p className="font-wide text-[13px] font-extrabold tracking-[.08em]">READY DRIVE</p>
+                <p className="spec-s mt-1.5 text-[11px] text-ink-subtle">RD-128 · 128 GB</p>
               </div>
               <div className="h-8 w-7 rounded-r-sm bg-[#8d969e]" />
             </div>
-            <span className="spec-s absolute top-3 right-4 text-[10px] text-[#5d656c]">
+            <span className="spec-s absolute top-3 right-4 text-[12px] text-[#5d656c]">
               Illustration · replace with photo
             </span>
           </div>
@@ -763,9 +763,9 @@ export default async function HomePage({
             <h2 className="font-display text-[34px] leading-[1.1] md:text-5xl">
               Peace of mind for the people you love.
             </h2>
-            <p className="max-w-[560px] text-lg leading-[1.6] text-ink-muted">
+            <p className="max-w-[560px] text-xl leading-[1.6] text-ink-muted">
               A whole offline library on a keychain drive: 10 core guides, all of Wikipedia, maps
-              of all 50 states and a translator, in a water-resistant Faraday pouch. A thoughtful gift for parents, grown
+              of all 50 states and a translator, in a Faraday pouch. A thoughtful gift for parents, grown
               kids or the sibling who lives three states away. Every Stick comes with a Day One
               card.
             </p>
@@ -783,9 +783,9 @@ export default async function HomePage({
               <h2 className="font-display text-[34px] leading-[1.1] md:text-5xl">
                 Loaded, tested and packed in North Idaho.
               </h2>
-              <p className="max-w-[640px] text-lg leading-[1.6] text-ink-muted">
+              <p className="max-w-[640px] text-xl leading-[1.6] text-ink-muted">
                 We&apos;re a small, Idaho-owned shop. Every drive is loaded with the library,
-                tested, sealed in its dry bag and signed by the person who packed it.
+                tested, closed in its Faraday bag and signed by the person who packed it.
                 If something isn&apos;t right, you can reach a real person here.
               </p>
             </div>
@@ -811,7 +811,7 @@ export default async function HomePage({
             <div className="mt-8 max-w-[880px] border-t border-cloud-line">
               {faqs.map((f) => (
                 <details key={f.q} className="group border-b border-cloud-line">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-bold [&::-webkit-details-marker]:hidden">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-xl font-bold [&::-webkit-details-marker]:hidden">
                     {f.q}
                     <span
                       aria-hidden="true"
