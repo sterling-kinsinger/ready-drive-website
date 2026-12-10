@@ -37,6 +37,7 @@
 
   --font-display: var(--font-caslon-display), Georgia, serif;
   --font-signature: var(--font-caslon-text), Georgia, serif;
+  --font-handwriting: var(--font-handwriting), cursive;
   --font-sans: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, Menlo, monospace;
 

@@ -20,6 +20,74 @@ export function LogoReversed({ className = "" }: { className?: string }) {
   );
 }
 
+/**
+ * Logo without the tiny built-in tagline, with the tagline set as real text
+ * beside it so it can be read. Header and footer use this.
+ */
+export function LogoWithTagline({ size = "md" }: { size?: "md" | "lg" }) {
+  return (
+    <span className="flex flex-col gap-1">
+      <Image
+        src="/brand/ready-drive-wordmark-reversed.svg"
+        alt="Ready Drive"
+        width={455}
+        height={64}
+        priority
+        className={size === "lg" ? "h-14 w-auto md:h-16" : "h-10 w-auto md:h-12"}
+      />
+      <span
+        className={`font-signature italic text-ink-muted ${size === "lg" ? "pl-[73px] text-xl md:pl-[83px] md:text-2xl" : "pl-[52px] text-[15px] md:pl-[62px] md:text-lg"}`}
+      >
+        Ready when the grid isn&apos;t.
+      </span>
+    </span>
+  );
+}
+
+/** The hex-and-arrow mark. `tone="light"` draws it for light backgrounds. */
+export function Mark({ className = "", tone = "dark" }: { className?: string; tone?: "dark" | "light" }) {
+  return (
+    <svg viewBox="0 0 30 30" aria-hidden="true" className={`inline-block shrink-0 ${className}`}>
+      <path
+        d="M15 2 L28 9.5 L28 20.5 L15 28 L2 20.5 L2 9.5 Z"
+        fill="none"
+        stroke={tone === "light" ? "#111315" : "#E9ECEE"}
+        strokeWidth="1.8"
+      />
+      <path d="M15 7 L20.5 18.5 L15 15.8 L9.5 18.5 Z" fill="#FFB000" />
+    </svg>
+  );
+}
+
+/** The Ready Drive seal, in the same hex shape as the mark. */
+export function Seal({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 160 170" role="img" aria-label="Ready Drive seal, est. 2026, North Idaho" className={className}>
+      <path d="M80 4 L154 46 L154 124 L80 166 L6 124 L6 46 Z" fill="none" stroke="#FFB000" strokeWidth="2.5" />
+      <path d="M80 15 L144 52 L144 118 L80 155 L16 118 L16 52 Z" fill="none" stroke="#FFB000" strokeWidth="1" />
+      <path d="M80 38 L98 78 L80 69 L62 78 Z" fill="#FFB000" />
+      <text
+        x="80"
+        y="104"
+        textAnchor="middle"
+        fill="#FFB000"
+        style={{ font: "800 11.5px var(--font-archivo), sans-serif", fontStretch: "125%", letterSpacing: ".05em" }}
+      >
+        READY DRIVE
+      </text>
+      <text
+        x="80"
+        y="120"
+        textAnchor="middle"
+        fill="#FFB000"
+        style={{ font: "600 6.5px var(--font-jetbrains), monospace", letterSpacing: ".1em" }}
+      >
+        EST. 2026 · NORTH IDAHO
+      </text>
+    </svg>
+  );
+}
+
 /** Faint topographic contour lines. One topo field per view (brand rule). */
 export function TopoLines({ className = "" }: { className?: string }) {
   // Real contours of the Upper Pack River valley near our shop (USGS elevation data).
@@ -41,7 +109,7 @@ export function QcTag({ className = "" }: { className?: string }) {
       <span className="spec-s text-[11px] tracking-[.2em] text-graphite-muted">
         Packed + tested by
       </span>
-      <span className="font-signature text-xl italic">[Packer&apos;s signature]</span>
+      <span className="font-handwriting pt-1 text-[22px] leading-[1.6] whitespace-nowrap">Sterling K.</span>
     </div>
   );
 }
@@ -148,6 +216,10 @@ export function DriveIllustration() {
             strokeDasharray="4 3"
           />
           <path d="M70 182 H344" stroke="#000" strokeOpacity=".6" strokeWidth="3" />
+          <g transform="translate(186 118) scale(1.4)" opacity=".85">
+            <path d="M15 2 L28 9.5 L28 20.5 L15 28 L2 20.5 L2 9.5 Z" fill="none" stroke="#8d969e" strokeWidth="1.6" />
+            <path d="M15 7 L20.5 18.5 L15 15.8 L9.5 18.5 Z" fill="#ffb000" />
+          </g>
 
           {/* Sewn canvas tag */}
           <g transform="translate(80 206) rotate(-1.5)">
@@ -195,8 +267,12 @@ export function DriveIllustration() {
           {/* USB-C port on the right edge */}
           <rect x="484" y="268" width="8" height="18" rx="3" fill="#060707" />
           {/* Wordmark, LED, rule, model line */}
+          <g transform="translate(212 211) scale(.9)">
+            <path d="M15 2 L28 9.5 L28 20.5 L15 28 L2 20.5 L2 9.5 Z" fill="none" stroke="#e9ecee" strokeWidth="2" />
+            <path d="M15 7 L20.5 18.5 L15 15.8 L9.5 18.5 Z" fill="#ffb000" />
+          </g>
           <text
-            x="214"
+            x="248"
             y="232"
             fill="#e9ecee"
             style={{

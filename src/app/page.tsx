@@ -3,10 +3,12 @@ import Link from "next/link";
 import {
   BuyButton,
   DriveIllustration,
-  LogoReversed,
+  LogoWithTagline,
   OutlineLink,
   PrimaryLink,
+  Mark,
   QcTag,
+  Seal,
   TopoLines,
 } from "~/components/brand";
 import { RouteDemo, SearchDemo, TranslatorDemo } from "~/components/demos";
@@ -20,7 +22,7 @@ import { guides, reference } from "~/lib/library";
 
 const navLinks = [
   { href: "#models", label: "Drives" },
-  { href: "#compare", label: "Stick vs Drive" },
+  { href: "#compare", label: "Compare" },
   { href: "#power-kit", label: "Power Kits" },
   { href: "#see-it-work", label: "See It Work" },
   { href: "#library", label: "The Library" },
@@ -99,63 +101,92 @@ const comparison = [
   ["Protected from surges", "Faraday bag", "No", "Yes"],
 ];
 
-/** Ready Stick vs Ready Drive, row by row. Keep in step with src/lib/library.ts. */
-const stickVsDrive: { label: string; stick: string; drive: string }[] = [
-  { label: "Price", stick: "$69", drive: "$349" },
+/** Ready Stick vs Ready Drive vs Ready Power Kit, row by row. Keep in step with src/lib/library.ts. */
+const compareRows: { label: string; stick: string; drive: string; kit: string }[] = [
+  { label: "Price", stick: "$69", drive: "$349", kit: "From $649" },
+  {
+    label: "Grab and go",
+    stick: "Plug into a device you already own",
+    drive: "Plug into a device you already own",
+    kit: "Everything you need in one bag. Nothing to do but grab it and go: no extra hardware, no outlet.",
+  },
   {
     label: "Storage",
     stick: "128 GB keychain stick",
     drive: "1 TB rugged SSD, about 8 times the room, and much faster to open and search",
+    kit: "1 TB rugged SSD, about 8 times the room, and much faster to open and search",
   },
   {
     label: "Beginner guides",
     stick: "10 core guides: water, food, first aid, power, protection and more",
     drive: "All 13, adding growing and preserving food, long-term water and medicine, and living off the land",
+    kit: "All 13, adding growing and preserving food, long-term water and medicine, and living off the land",
   },
   {
     label: "Wikipedia",
     stick: "More than 7 million articles, text only",
     drive: "Every article with all its pictures, maps and diagrams",
+    kit: "Every article with all its pictures, maps and diagrams",
   },
   {
     label: "Maps",
     stick: "Street maps of all 50 states",
     drive: "Street maps, plus USGS topo maps with rivers and springs, and NOAA nautical charts",
+    kit: "Everything on the Drive, plus your state's maps already loaded on the tablet with turn-by-turn directions",
   },
   {
     label: "Books",
     stick: "About 1,500 classics",
     drive: "More than 70,000 public-domain books",
+    kit: "More than 70,000 public-domain books",
   },
   {
     label: "Hunting, foraging and homestead",
     stick: "Not included",
     drive: "Living off the land library: hunting, fishing, trapping, butchering, root cellaring, wild edibles, plus the USDA farm and garden archive",
+    kit: "Living off the land library: hunting, fishing, trapping, butchering, root cellaring, wild edibles, plus the USDA farm and garden archive",
   },
   {
     label: "Translator",
     stick: "English plus 5 languages",
     drive: "20+ languages, plus dictionaries",
+    kit: "20+ languages, plus dictionaries",
   },
   {
     label: "Offline AI helper",
     stick: "A small helper for quick answers",
     drive: "A larger, smarter helper with fuller answers",
+    kit: "The larger helper, on your own computer",
   },
   {
-    label: "Also on both",
+    label: "Screen to read it on",
+    stick: "Use your own computer, tablet or phone",
+    drive: "Use your own computer, tablet or phone",
+    kit: "A tablet included, set up and tested before it ships. Nothing to install.",
+  },
+  {
+    label: "Power when the grid is down",
+    stick: "Not included",
+    drive: "Not included",
+    kit: "Its own power source: a power module for your choice of pro tool batteries (DeWalt 20V, Milwaukee M18 or Ryobi ONE+). Charges the tablet or a phone. Battery not included.",
+  },
+  {
+    label: "Also on all three",
     stick: "Medical encyclopedia, Army and FEMA manuals, how-to archives, three Bibles",
     drive: "The same, all included",
+    kit: "The same, all included",
   },
   {
     label: "Bag",
     stick: "Faraday key-fob pouch",
     drive: "Faraday bag sized for the drive",
+    kit: "One larger Faraday bag that holds the drive, tablet and power module together",
   },
   {
     label: "Best for",
     stick: "Gifts, the glovebox, a backpack or a go-bag",
     drive: "Home base, the cabin, the whole family's plan",
+    kit: "Anyone who wants it all in one bag: grab it and go, no laptop, no outlet, no extra hardware",
   },
 ];
 
@@ -258,7 +289,7 @@ export default async function HomePage({
       <header className="border-b border-line">
         <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-6 px-4 py-5 md:px-10 lg:px-20 lg:py-6">
           <Link href="/" aria-label="Ready Drive home">
-            <LogoReversed className="h-7 w-auto md:h-8" />
+            <LogoWithTagline />
           </Link>
           <nav aria-label="Main" className="hidden gap-8 text-[18px] text-ink-muted md:flex">
             {navLinks.map((l) => (
@@ -352,7 +383,8 @@ export default async function HomePage({
                   p.recommended ? "border-[1.5px] border-accent" : "border border-line"
                 }`}
               >
-                <span className="spec text-accent">
+                <span className="spec inline-flex items-center gap-2 text-accent">
+                  <Mark className="size-10" />
                   {p.model}
                   {p.recommended ? " · Recommended" : ""}
                 </span>
@@ -374,18 +406,19 @@ export default async function HomePage({
         {/* ---------- Stick vs Drive ---------- */}
         <section id="compare" className="scroll-mt-4 border-t border-line">
           <div className="mx-auto max-w-[1440px] px-4 py-16 md:px-10 lg:px-20 lg:py-[72px]">
-            <span className="spec text-accent">RD-128 vs RD-1000</span>
+            <span className="spec inline-flex items-center gap-3 text-accent"><Mark className="size-11" />RD-128 vs RD-1000 vs PK-1</span>
             <h2 className="mt-3 font-display text-[34px] leading-[1.1] md:text-5xl">
-              Stick or Drive? Here&apos;s what you get.
+              Stick, Drive or Power Kit? Here&apos;s what you get.
             </h2>
-            <p className="mt-5 max-w-[720px] text-xl leading-[1.6] text-ink-muted">
-              The Ready Stick carries the essentials for a few days to a few months. The Ready
-              Drive carries the whole library for the long haul: every picture, every map layer,
-              more than 70,000 books and the skills to live off the land.
+            <p className="mt-5 max-w-[760px] text-xl leading-[1.6] text-ink-muted">
+              The Ready Stick carries the essentials. The Ready Drive carries the whole library for
+              the long haul: every picture, every map layer, more than 70,000 books and the skills to
+              live off the land. The Ready Power Kit is everything you need in one bag: the full drive,
+              a tablet to read it on and its own power source. Nothing to do but grab it and go.
             </p>
-            {/* Phones: one block per row so both products stay on screen */}
-            <div className="mt-10 border-t border-line-strong md:hidden">
-              {stickVsDrive.map((row) => (
+            {/* Phones: one block per row so all three products stay on screen */}
+            <div className="mt-10 border-t border-line-strong lg:hidden">
+              {compareRows.map((row) => (
                 <dl key={row.label} className="border-b border-line py-4">
                   <dt className="spec-s text-ink-subtle">{row.label}</dt>
                   <dd className="mt-2 grid grid-cols-[64px_1fr] gap-x-3 gap-y-1.5 text-[18px] leading-[1.5]">
@@ -393,39 +426,47 @@ export default async function HomePage({
                     <span className="text-ink-muted">{row.stick}</span>
                     <span className="spec-s pt-0.5 text-accent">Drive</span>
                     <span className="text-ink">{row.drive}</span>
+                    <span className="spec-s pt-0.5 text-ink-subtle">Kit</span>
+                    <span className="text-ink">{row.kit}</span>
                   </dd>
                 </dl>
               ))}
               <div className="flex flex-col gap-3 pt-6">
                 <BuyButton handle="ready-drive-rd-1000" label="Buy the Drive · $349" primary />
                 <BuyButton handle="ready-stick-rd-128" label="Buy the Stick · $69" />
+                <BuyButton handle="ready-power-kit-pk-1" label="Build your Power Kit · from $649" />
               </div>
             </div>
-            <div className="mt-10 hidden md:block">
+            <div className="mt-10 hidden lg:block">
               <table className="w-full border-collapse text-left text-[18px]">
                 <thead>
                   <tr className="border-b border-line-strong">
-                    <th scope="col" className="w-[22%] py-4 pr-4 align-bottom">
+                    <th scope="col" className="w-[16%] py-4 pr-4 align-bottom">
                       <span className="sr-only">Feature</span>
                     </th>
-                    <th scope="col" className="w-[33%] py-4 pr-6 align-bottom">
+                    <th scope="col" className="w-[26%] py-4 pr-6 align-bottom">
                       <span className="spec-s block font-normal text-ink-subtle">RD-128</span>
-                      <span className="font-semiwide text-xl font-extrabold">Ready Stick</span>
+                      <span className="inline-flex items-center gap-2 font-semiwide text-xl font-extrabold"><Mark className="size-10" />Ready Stick</span>
+                    </th>
+                    <th scope="col" className="w-[29%] py-4 pr-6 align-bottom">
+                      <span className="spec-s block font-normal text-accent">RD-1000 · Recommended</span>
+                      <span className="inline-flex items-center gap-2 font-semiwide text-xl font-extrabold"><Mark className="size-10" />Ready Drive</span>
                     </th>
                     <th scope="col" className="py-4 align-bottom">
-                      <span className="spec-s block font-normal text-accent">RD-1000 · Recommended</span>
-                      <span className="font-semiwide text-xl font-extrabold">Ready Drive</span>
+                      <span className="spec-s block font-normal text-ink-subtle">PK-1 · Grab and go</span>
+                      <span className="inline-flex items-center gap-2 font-semiwide text-xl font-extrabold"><Mark className="size-10" />Ready Power Kit</span>
                     </th>
                   </tr>
                 </thead>
                 <tbody>
-                  {stickVsDrive.map((row) => (
+                  {compareRows.map((row) => (
                     <tr key={row.label} className="border-b border-line align-top">
                       <th scope="row" className="spec-s py-4 pr-4 font-normal text-ink-subtle">
                         {row.label}
                       </th>
                       <td className="py-4 pr-6 text-ink-muted">{row.stick}</td>
-                      <td className="py-4 text-ink">{row.drive}</td>
+                      <td className="py-4 pr-6 text-ink">{row.drive}</td>
+                      <td className="py-4 text-ink">{row.kit}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -435,8 +476,11 @@ export default async function HomePage({
                     <td className="pt-6 pr-6">
                       <BuyButton handle="ready-stick-rd-128" label="Buy the Stick · $69" />
                     </td>
-                    <td className="pt-6">
+                    <td className="pt-6 pr-6">
                       <BuyButton handle="ready-drive-rd-1000" label="Buy the Drive · $349" primary />
+                    </td>
+                    <td className="pt-6">
+                      <BuyButton handle="ready-power-kit-pk-1" label="Build your Kit · from $649" />
                     </td>
                   </tr>
                 </tfoot>
@@ -445,7 +489,7 @@ export default async function HomePage({
             <p className="mt-6 text-[18px] text-ink-muted">
               Want to see each item? Open{" "}
               <a href="#library" className="text-ink underline decoration-accent underline-offset-4 hover:text-accent">
-                The Library
+                The Ready Drive Library
               </a>{" "}
               below.
             </p>
@@ -456,7 +500,7 @@ export default async function HomePage({
         <section id="library" className="on-cloud scroll-mt-4 bg-cloud text-graphite">
           <div className="mx-auto max-w-[1440px] px-4 py-16 md:px-10 lg:px-20 lg:py-[72px]">
             <div className="flex flex-col gap-4 md:flex-row md:items-baseline md:justify-between">
-              <h2 className="font-display text-[34px] leading-[1.1] md:text-5xl">The Library</h2>
+              <h2 className="flex items-center gap-4 font-display text-[34px] leading-[1.1] md:text-5xl"><Mark tone="light" className="size-11 md:size-14" />The Ready Drive Library</h2>
               <p className="spec text-graphite-muted">What&apos;s on every drive</p>
             </div>
             <p className="mt-6 max-w-[720px] text-xl leading-[1.6] text-graphite-muted">
@@ -695,7 +739,7 @@ export default async function HomePage({
         <section id="power-kit" className="scroll-mt-4 border-y border-line bg-surface-band">
           <div className="mx-auto grid max-w-[1440px] gap-12 px-4 py-16 md:px-10 lg:grid-cols-2 lg:p-20">
             <div className="flex flex-col gap-6">
-              <span className="spec text-accent">PK-1 · Power Kit</span>
+              <span className="spec inline-flex items-center gap-3 text-accent"><Mark className="size-11" />PK-1 · Power Kit</span>
               <h2 className="font-display text-[34px] leading-[1.1] md:text-5xl">
                 Runs on the batteries already in your garage.
               </h2>
@@ -748,18 +792,18 @@ export default async function HomePage({
           <div className="relative order-2 flex min-h-[280px] items-center justify-center rounded-md border border-line bg-surface-raised lg:order-1">
             {/* Placeholder drawing of the keychain stick until photos exist */}
             <div className="flex items-center gap-0">
-              <div className="h-16 w-44 rounded-l-[14px] rounded-r-md border-[6px] border-gunmetal bg-[#1d2024] px-4 py-2.5">
-                <p className="font-wide text-[13px] font-extrabold tracking-[.08em]">READY DRIVE</p>
-                <p className="spec-s mt-1.5 text-[11px] text-ink-subtle">RD-128 · 128 GB</p>
+              <div className="h-24 w-64 rounded-l-[18px] rounded-r-md border-[7px] border-gunmetal bg-[#1d2024] px-5 py-3.5 shadow-[0_20px_40px_rgba(0,0,0,.5)]">
+                <p className="flex items-center gap-2 font-wide text-[17px] font-extrabold tracking-[.08em]"><Mark className="size-7" />READY DRIVE</p>
+                <p className="spec-s mt-2.5 text-ink-subtle">RD-128 · 128 GB</p>
               </div>
-              <div className="h-8 w-7 rounded-r-sm bg-[#8d969e]" />
+              <div className="h-11 w-9 rounded-r-sm bg-[#8d969e]" />
             </div>
             <span className="spec-s absolute top-3 right-4 text-[12px] text-[#5d656c]">
               Illustration · replace with photo
             </span>
           </div>
           <div className="order-1 flex flex-col gap-6 lg:order-2">
-            <span className="spec text-accent">RD-128 · Ready Stick · $69</span>
+            <span className="spec inline-flex items-center gap-3 text-accent"><Mark className="size-11" />RD-128 · Ready Stick · $69</span>
             <h2 className="font-display text-[34px] leading-[1.1] md:text-5xl">
               Peace of mind for the people you love.
             </h2>
@@ -779,7 +823,7 @@ export default async function HomePage({
         <section id="our-shop" className="relative scroll-mt-4 overflow-hidden border-t border-line">
           <div className="relative mx-auto grid max-w-[1440px] gap-12 px-4 py-16 md:px-10 lg:grid-cols-[1fr_420px] lg:p-20">
             <div className="flex flex-col gap-6">
-              <span className="spec text-accent">Our shop · North Idaho</span>
+              <span className="spec inline-flex items-center gap-3 text-accent"><Mark className="size-11" />Our shop · North Idaho</span>
               <h2 className="font-display text-[34px] leading-[1.1] md:text-5xl">
                 Loaded, tested and packed in North Idaho.
               </h2>
@@ -789,9 +833,10 @@ export default async function HomePage({
                 If something isn&apos;t right, you can reach a real person here.
               </p>
             </div>
-            <div className="flex items-center justify-center lg:justify-end">
-              <div className="flex items-center gap-5 rounded-md bg-canvas p-8">
-                <span className="spec border-[1.5px] border-cloud px-3.5 py-2.5 leading-[1.6] text-cloud">
+            <div className="flex flex-col items-center gap-6 lg:items-end">
+              <Seal className="h-44 w-auto" />
+              <div className="flex max-w-full flex-col items-start gap-5 rounded-md bg-canvas p-6 sm:flex-row sm:items-center sm:p-8">
+                <span className="spec border-[1.5px] border-cloud px-3.5 py-2.5 leading-[1.6] whitespace-nowrap text-cloud">
                   RD-1000
                   <br />
                   Lot 001 · QC pass
@@ -832,7 +877,7 @@ export default async function HomePage({
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-[1440px] flex-col gap-10 px-4 py-14 md:px-10 lg:flex-row lg:justify-between lg:px-20">
           <div className="flex flex-col gap-4">
-            <LogoReversed className="h-7 w-auto self-start" />
+            <LogoWithTagline size="lg" />
             <p className="max-w-[360px] text-ink-muted">
               Knowledge that outlasts the grid. Offline survival libraries, loaded, tested and
               packed in North Idaho.

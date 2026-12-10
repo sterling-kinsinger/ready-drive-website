@@ -3,6 +3,7 @@ import "~/styles/globals.css";
 import { type Metadata } from "next";
 import {
   Archivo,
+  Homemade_Apple,
   JetBrains_Mono,
   Libre_Caslon_Display,
   Libre_Caslon_Text,
@@ -37,13 +38,20 @@ const jetbrains = JetBrains_Mono({
   variable: "--font-jetbrains",
 });
 
+// Handwriting for the packer's signature on the QC tag.
+const handwriting = Homemade_Apple({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-handwriting",
+});
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en"
-      className={`${archivo.variable} ${caslonDisplay.variable} ${caslonText.variable} ${jetbrains.variable}`}
+      className={`${archivo.variable} ${caslonDisplay.variable} ${caslonText.variable} ${jetbrains.variable} ${handwriting.variable}`}
     >
       <body>{children}</body>
     </html>
