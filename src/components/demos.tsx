@@ -121,7 +121,7 @@ export function SearchDemo() {
               setInput(a.query);
               setAsked(a.query);
             }}
-            className="cursor-pointer rounded-sm border border-line px-2.5 py-1 text-sm text-ink-muted hover:border-ink-subtle hover:text-ink"
+            className="cursor-pointer rounded-sm border border-line px-2.5 py-1 text-base text-ink-muted hover:border-ink-subtle hover:text-ink"
           >
             {a.query}
           </button>
@@ -130,27 +130,27 @@ export function SearchDemo() {
       <div className="flex-1 p-5" aria-live="polite">
         {answer ? (
           <>
-            <p className="font-semiwide text-lg font-extrabold">{answer.title}</p>
-            <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-[15px] leading-[1.5] text-ink-muted">
+            <p className="font-semiwide text-xl font-extrabold">{answer.title}</p>
+            <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-[18px] leading-[1.5] text-ink-muted">
               {answer.steps.map((s) => (
                 <li key={s}>{s}</li>
               ))}
             </ol>
             <p className="spec-s mt-4 text-ink-subtle">Sources on the drive</p>
-            <ul className="mt-1.5 space-y-1 text-sm text-accent">
+            <ul className="mt-1.5 space-y-1 text-base text-accent">
               {answer.sources.map((s) => (
                 <li key={s}>↳ {s}</li>
               ))}
             </ul>
           </>
         ) : (
-          <p className="text-[15px] leading-[1.55] text-ink-muted">
+          <p className="text-[18px] leading-[1.55] text-ink-muted">
             On the drive, the AI searches the whole library for that. In this preview, try one
             of the examples above.
           </p>
         )}
       </div>
-      <p className="border-t border-line px-5 py-3 text-xs text-ink-subtle">
+      <p className="border-t border-line px-5 py-3 text-sm text-ink-subtle">
         Preview with example answers. AI search runs on Windows and Mac; phones and tablets get keyword search. Not medical advice: call 911 first when you can.
       </p>
     </div>
@@ -223,14 +223,14 @@ export function RouteDemo() {
         </text>
       </svg>
       <div className="flex items-baseline justify-between px-5 pt-4">
-        <span className="font-semiwide text-lg font-extrabold">About 46 mi · 55 min</span>
+        <span className="font-semiwide text-xl font-extrabold">About 46 mi · 55 min</span>
         <span className="spec-s text-ink-subtle">Printable</span>
       </div>
       <ol className="flex-1 px-5 py-3">
         {routeSteps.map((s, i) => (
           <li
             key={s.text}
-            className="flex items-baseline gap-3 border-b border-line py-2 text-[15px] last:border-b-0"
+            className="flex items-baseline gap-3 border-b border-line py-2 text-[18px] last:border-b-0"
           >
             <span className="spec text-accent">{String(i + 1).padStart(2, "0")}</span>
             <span className="flex-1 text-ink-muted">{s.text}</span>
@@ -238,7 +238,7 @@ export function RouteDemo() {
           </li>
         ))}
       </ol>
-      <p className="border-t border-line px-5 py-3 text-xs text-ink-subtle">
+      <p className="border-t border-line px-5 py-3 text-sm text-ink-subtle">
         Preview. On computers: plan and print a route from the maps on the drive. On phones and tablets: voice turn-by-turn using the phone&apos;s own GPS, no cell signal needed, in the free Organic Maps app. Phones can&apos;t load maps from the drive, so download your state&apos;s map in the app while you still have internet. Offline routes can&apos;t see live traffic or closures.
       </p>
     </div>
@@ -326,7 +326,7 @@ export function TranslatorDemo() {
             role="tab"
             aria-selected={mode === id}
             onClick={() => setMode(id)}
-            className={`cursor-pointer rounded-sm px-3 py-1.5 text-sm font-bold ${
+            className={`cursor-pointer rounded-sm px-3 py-1.5 text-base font-bold ${
               mode === id
                 ? "bg-accent text-on-accent"
                 : "border border-line text-ink-muted hover:text-ink"
@@ -365,11 +365,11 @@ export function TranslatorDemo() {
           <output
             htmlFor="morse-in"
             aria-live="polite"
-            className="min-h-[3.5rem] rounded-sm bg-surface px-3 py-2.5 font-mono text-lg break-words text-accent"
+            className="min-h-[3.5rem] rounded-sm bg-surface px-3 py-2.5 font-mono text-xl break-words text-accent"
           >
             {output || "…"}
           </output>
-          <p className="text-sm text-ink-muted">
+          <p className="text-base text-ink-muted">
             Type anything. This converter is real: tap it out with a flashlight, a whistle or a
             radio.
           </p>
@@ -383,7 +383,7 @@ export function TranslatorDemo() {
                 key={p.en}
                 type="button"
                 onClick={() => setPhrase(p)}
-                className={`cursor-pointer rounded-sm border px-2.5 py-1 text-sm ${
+                className={`cursor-pointer rounded-sm border px-2.5 py-1 text-base ${
                   phrase.en === p.en
                     ? "border-accent text-ink"
                     : "border-line text-ink-muted hover:text-ink"
@@ -397,7 +397,7 @@ export function TranslatorDemo() {
           <output aria-live="polite" className="rounded-sm bg-surface px-3 py-2.5 text-xl text-accent">
             {phrase.es}
           </output>
-          <p className="text-sm text-ink-muted">
+          <p className="text-base text-ink-muted">
             On the drive: English to and from Spanish, French, German, Portuguese and Italian
             (20+ languages on the full drive).
           </p>

@@ -38,10 +38,10 @@ export function QcTag({ className = "" }: { className?: string }) {
     <div
       className={`inline-flex flex-col gap-0.5 rounded-sm bg-cloud px-4 py-2.5 text-graphite ${className}`}
     >
-      <span className="spec-s text-[9px] tracking-[.2em] text-graphite-muted">
+      <span className="spec-s text-[11px] tracking-[.2em] text-graphite-muted">
         Packed + tested by
       </span>
-      <span className="font-signature text-lg italic">[Packer&apos;s signature]</span>
+      <span className="font-signature text-xl italic">[Packer&apos;s signature]</span>
     </div>
   );
 }
@@ -227,7 +227,7 @@ export function DriveIllustration() {
         </g>
       </svg>
       <QcTag className="absolute bottom-[3%] left-[10%] -rotate-[4deg]" />
-      <span className="spec-s absolute top-0 right-0 text-[10px] text-[#5d656c]">
+      <span className="spec-s absolute top-0 right-0 text-[12px] text-[#5d656c]">
         Illustration · replace with photo
       </span>
     </div>
@@ -235,7 +235,7 @@ export function DriveIllustration() {
 }
 
 const buttonBase =
-  "inline-flex items-center justify-center rounded-sm px-7 py-4 text-base leading-tight font-extrabold transition-colors";
+  "inline-flex items-center justify-center rounded-sm px-7 py-4 text-lg leading-tight font-extrabold transition-colors";
 
 export function PrimaryLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
