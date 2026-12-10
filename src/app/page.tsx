@@ -3,10 +3,12 @@ import Link from "next/link";
 import {
   BuyButton,
   DriveIllustration,
-  LogoReversed,
+  LogoWithTagline,
   OutlineLink,
   PrimaryLink,
+  Mark,
   QcTag,
+  Seal,
   TopoLines,
 } from "~/components/brand";
 import { RouteDemo, SearchDemo, TranslatorDemo } from "~/components/demos";
@@ -258,7 +260,7 @@ export default async function HomePage({
       <header className="border-b border-line">
         <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-6 px-4 py-5 md:px-10 lg:px-20 lg:py-6">
           <Link href="/" aria-label="Ready Drive home">
-            <LogoReversed className="h-7 w-auto md:h-8" />
+            <LogoWithTagline />
           </Link>
           <nav aria-label="Main" className="hidden gap-8 text-[18px] text-ink-muted md:flex">
             {navLinks.map((l) => (
@@ -352,7 +354,8 @@ export default async function HomePage({
                   p.recommended ? "border-[1.5px] border-accent" : "border border-line"
                 }`}
               >
-                <span className="spec text-accent">
+                <span className="spec inline-flex items-center gap-2 text-accent">
+                  <Mark className="size-5" />
                   {p.model}
                   {p.recommended ? " · Recommended" : ""}
                 </span>
@@ -374,7 +377,7 @@ export default async function HomePage({
         {/* ---------- Stick vs Drive ---------- */}
         <section id="compare" className="scroll-mt-4 border-t border-line">
           <div className="mx-auto max-w-[1440px] px-4 py-16 md:px-10 lg:px-20 lg:py-[72px]">
-            <span className="spec text-accent">RD-128 vs RD-1000</span>
+            <span className="spec inline-flex items-center gap-2.5 text-accent"><Mark className="size-6" />RD-128 vs RD-1000</span>
             <h2 className="mt-3 font-display text-[34px] leading-[1.1] md:text-5xl">
               Stick or Drive? Here&apos;s what you get.
             </h2>
@@ -410,11 +413,11 @@ export default async function HomePage({
                     </th>
                     <th scope="col" className="w-[33%] py-4 pr-6 align-bottom">
                       <span className="spec-s block font-normal text-ink-subtle">RD-128</span>
-                      <span className="font-semiwide text-xl font-extrabold">Ready Stick</span>
+                      <span className="inline-flex items-center gap-2 font-semiwide text-xl font-extrabold"><Mark className="size-6" />Ready Stick</span>
                     </th>
                     <th scope="col" className="py-4 align-bottom">
                       <span className="spec-s block font-normal text-accent">RD-1000 · Recommended</span>
-                      <span className="font-semiwide text-xl font-extrabold">Ready Drive</span>
+                      <span className="inline-flex items-center gap-2 font-semiwide text-xl font-extrabold"><Mark className="size-6" />Ready Drive</span>
                     </th>
                   </tr>
                 </thead>
@@ -695,7 +698,7 @@ export default async function HomePage({
         <section id="power-kit" className="scroll-mt-4 border-y border-line bg-surface-band">
           <div className="mx-auto grid max-w-[1440px] gap-12 px-4 py-16 md:px-10 lg:grid-cols-2 lg:p-20">
             <div className="flex flex-col gap-6">
-              <span className="spec text-accent">PK-1 · Power Kit</span>
+              <span className="spec inline-flex items-center gap-2.5 text-accent"><Mark className="size-6" />PK-1 · Power Kit</span>
               <h2 className="font-display text-[34px] leading-[1.1] md:text-5xl">
                 Runs on the batteries already in your garage.
               </h2>
@@ -748,18 +751,18 @@ export default async function HomePage({
           <div className="relative order-2 flex min-h-[280px] items-center justify-center rounded-md border border-line bg-surface-raised lg:order-1">
             {/* Placeholder drawing of the keychain stick until photos exist */}
             <div className="flex items-center gap-0">
-              <div className="h-16 w-44 rounded-l-[14px] rounded-r-md border-[6px] border-gunmetal bg-[#1d2024] px-4 py-2.5">
-                <p className="font-wide text-[13px] font-extrabold tracking-[.08em]">READY DRIVE</p>
-                <p className="spec-s mt-1.5 text-[11px] text-ink-subtle">RD-128 · 128 GB</p>
+              <div className="h-24 w-64 rounded-l-[18px] rounded-r-md border-[7px] border-gunmetal bg-[#1d2024] px-5 py-3.5 shadow-[0_20px_40px_rgba(0,0,0,.5)]">
+                <p className="flex items-center gap-2 font-wide text-[17px] font-extrabold tracking-[.08em]"><Mark className="size-5" />READY DRIVE</p>
+                <p className="spec-s mt-2.5 text-ink-subtle">RD-128 · 128 GB</p>
               </div>
-              <div className="h-8 w-7 rounded-r-sm bg-[#8d969e]" />
+              <div className="h-11 w-9 rounded-r-sm bg-[#8d969e]" />
             </div>
             <span className="spec-s absolute top-3 right-4 text-[12px] text-[#5d656c]">
               Illustration · replace with photo
             </span>
           </div>
           <div className="order-1 flex flex-col gap-6 lg:order-2">
-            <span className="spec text-accent">RD-128 · Ready Stick · $69</span>
+            <span className="spec inline-flex items-center gap-2.5 text-accent"><Mark className="size-6" />RD-128 · Ready Stick · $69</span>
             <h2 className="font-display text-[34px] leading-[1.1] md:text-5xl">
               Peace of mind for the people you love.
             </h2>
@@ -779,7 +782,7 @@ export default async function HomePage({
         <section id="our-shop" className="relative scroll-mt-4 overflow-hidden border-t border-line">
           <div className="relative mx-auto grid max-w-[1440px] gap-12 px-4 py-16 md:px-10 lg:grid-cols-[1fr_420px] lg:p-20">
             <div className="flex flex-col gap-6">
-              <span className="spec text-accent">Our shop · North Idaho</span>
+              <span className="spec inline-flex items-center gap-2.5 text-accent"><Mark className="size-6" />Our shop · North Idaho</span>
               <h2 className="font-display text-[34px] leading-[1.1] md:text-5xl">
                 Loaded, tested and packed in North Idaho.
               </h2>
@@ -789,9 +792,10 @@ export default async function HomePage({
                 If something isn&apos;t right, you can reach a real person here.
               </p>
             </div>
-            <div className="flex items-center justify-center lg:justify-end">
+            <div className="flex flex-col items-center gap-6 lg:items-end">
+              <Seal className="size-36" />
               <div className="flex items-center gap-5 rounded-md bg-canvas p-8">
-                <span className="spec border-[1.5px] border-cloud px-3.5 py-2.5 leading-[1.6] text-cloud">
+                <span className="spec border-[1.5px] border-cloud px-3.5 py-2.5 leading-[1.6] whitespace-nowrap text-cloud">
                   RD-1000
                   <br />
                   Lot 001 · QC pass
@@ -832,7 +836,7 @@ export default async function HomePage({
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-[1440px] flex-col gap-10 px-4 py-14 md:px-10 lg:flex-row lg:justify-between lg:px-20">
           <div className="flex flex-col gap-4">
-            <LogoReversed className="h-7 w-auto self-start" />
+            <LogoWithTagline size="lg" />
             <p className="max-w-[360px] text-ink-muted">
               Knowledge that outlasts the grid. Offline survival libraries, loaded, tested and
               packed in North Idaho.
