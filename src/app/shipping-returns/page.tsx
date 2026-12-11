@@ -20,7 +20,7 @@ export default function ShippingReturnsPage() {
           heading: "How long it takes",
           body: (
             <>
-              <p>Ready Sticks and Ready Drives ship within 3 business days of your order. You get an email with a tracking number when your order ships.</p>
+              <p>Ready Sticks and Ready Drives ship within 3 to 5 business days of your order. You get an email with a tracking number when your order ships.</p>
               <p>Power Kits are built to order with the battery platform you pick, so they can take longer. We&apos;ll email you a ship date after you order.</p>
             </>
           ),
