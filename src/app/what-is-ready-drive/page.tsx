@@ -7,8 +7,7 @@ import { SiteFooter, SiteHeader, SkipLink } from "~/components/site-chrome";
  * "What is Ready Drive?" The plain-English explainer, written from the
  * Overview doc. It uses the same header, footer, buttons and section patterns
  * as the homepage. Claim rules: no "Made in USA", no water or fire claims on
- * any bag, Drive and Power Kit prices "coming soon" until they are locked,
- * and the Start here app and route planner shown as in progress.
+ * any bag, and the Start here app and route planner shown as in progress.
  */
 
 export const metadata: Metadata = {
@@ -55,9 +54,9 @@ const ways = [
       "A translator for 20+ languages",
     ],
     best: "The household library",
-    price: "Price coming soon",
+    price: "$349",
     handle: "ready-drive-rd-1000",
-    shop: "Shop the Ready Drive",
+    shop: "Shop the Ready Drive · $349",
     recommended: true,
   },
   {
@@ -70,9 +69,9 @@ const ways = [
       "A power module for DeWalt, Milwaukee or Ryobi batteries (battery not included)",
     ],
     best: "A screen and power in one grab-and-go kit",
-    price: "Price coming soon",
+    price: "From $649",
     handle: "ready-power-kit-pk-1",
-    shop: "Shop the Power Kit",
+    shop: "Shop the Power Kit · from $649",
   },
 ];
 
@@ -233,7 +232,7 @@ export default function WhatIsReadyDrivePage() {
               <span className="spec shrink-0 text-accent">What&apos;s a Faraday bag?</span>
               <p className="text-[18px] leading-[1.6] text-ink-muted">
                 A shielded bag that helps protect the electronics inside from radio signals and
-                electrical surges. Prices for the Ready Drive and Power Kit aren&apos;t final yet.
+                electrical surges.
               </p>
             </div>
           </div>
