@@ -1,4 +1,5 @@
 import {
+  BATTERY_PLATFORMS,
   BuyButton,
   DriveIllustration,
   OutlineLink,
@@ -187,7 +188,7 @@ const specs = [
   { label: "Quality check", value: "By hand, in Idaho" },
 ];
 
-const batteries = ["DeWalt 20V", "Milwaukee M18", "Ryobi ONE+ 18V"];
+const batteries = BATTERY_PLATFORMS;
 
 const kitContents = [
   {
@@ -363,6 +364,8 @@ export default async function HomePage({
                     handle={p.shopifyHandle}
                     label={`Buy the ${p.model}`}
                     primary={p.recommended}
+                    batteries={p.model === "PK-1" ? BATTERY_PLATFORMS : undefined}
+                    adapter={p.model !== "PK-1"}
                   />
                 </div>
               </article>
@@ -401,7 +404,7 @@ export default async function HomePage({
               <div className="flex flex-col gap-3 pt-6">
                 <BuyButton handle="ready-drive-rd-1000" label="Buy the Drive · $349" primary />
                 <BuyButton handle="ready-stick-rd-128" label="Buy the Stick · $69" />
-                <BuyButton handle="ready-power-kit-pk-1" label="Build your Power Kit · from $649" />
+                <BuyButton handle="ready-power-kit-pk-1" batteries={BATTERY_PLATFORMS} label="Build your Power Kit · from $649" />
               </div>
             </div>
             <div className="mt-10 hidden lg:block">
@@ -447,7 +450,7 @@ export default async function HomePage({
                       <BuyButton handle="ready-drive-rd-1000" label="Buy the Drive · $349" primary />
                     </td>
                     <td className="pt-6">
-                      <BuyButton handle="ready-power-kit-pk-1" label="Build your Kit · from $649" />
+                      <BuyButton handle="ready-power-kit-pk-1" batteries={BATTERY_PLATFORMS} label="Build your Kit · from $649" />
                     </td>
                   </tr>
                 </tfoot>
@@ -726,7 +729,7 @@ export default async function HomePage({
                 </ul>
               </div>
               <div>
-                <BuyButton handle="ready-power-kit-pk-1" label="Build your Power Kit · from $649" primary />
+                <BuyButton handle="ready-power-kit-pk-1" batteries={BATTERY_PLATFORMS} label="Build your Power Kit · from $649" primary />
               </div>
             </div>
             <div className="flex flex-col justify-center">

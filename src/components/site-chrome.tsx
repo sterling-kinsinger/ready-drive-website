@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { LogoWithTagline } from "~/components/brand";
+import { SignupForm } from "~/components/signup-form";
 
 /**
  * The header and footer every page shares. Links start with "/" so they
@@ -16,6 +17,13 @@ export const navLinks = [
 ];
 
 const footerLinks = [{ href: "/what-is-ready-drive", label: "What is Ready Drive?" }, ...navLinks];
+
+const policyLinks = [
+  { href: "/shipping-returns", label: "Shipping and returns" },
+  { href: "/privacy", label: "Privacy" },
+  { href: "/terms", label: "Terms" },
+  { href: "/not-medical-advice", label: "Not medical advice" },
+];
 
 export function SkipLink() {
   return (
@@ -63,8 +71,11 @@ export function SiteFooter() {
             Knowledge that outlasts the grid. Offline survival libraries, loaded, tested and
             packed in North Idaho.
           </p>
+          <div className="mt-4 max-w-[480px]">
+            <SignupForm />
+          </div>
         </div>
-        <nav aria-label="Footer" className="grid grid-cols-2 gap-x-16 gap-y-3 text-ink-muted">
+        <nav aria-label="Footer" className="grid grid-cols-2 content-start gap-x-16 gap-y-3 text-ink-muted">
           {footerLinks.map((l) => (
             <a key={l.href} href={l.href} className="hover:text-ink">
               {l.label}
@@ -73,9 +84,16 @@ export function SiteFooter() {
         </nav>
       </div>
       <div className="border-t border-line">
-        <p className="spec-s mx-auto max-w-[1440px] px-4 py-6 text-ink-subtle md:px-10 lg:px-20">
-          © 2026 Ready Drive · Idaho-owned small business
-        </p>
+        <div className="mx-auto flex max-w-[1440px] flex-col gap-3 px-4 py-6 md:px-10 lg:flex-row lg:items-center lg:justify-between lg:px-20">
+          <p className="spec-s text-ink-subtle">© 2026 Ready Drive · Idaho-owned small business</p>
+          <nav aria-label="Policies" className="flex flex-wrap gap-x-6 gap-y-2 text-[16px] text-ink-subtle">
+            {policyLinks.map((l) => (
+              <a key={l.href} href={l.href} className="hover:text-ink">
+                {l.label}
+              </a>
+            ))}
+          </nav>
+        </div>
       </div>
     </footer>
   );

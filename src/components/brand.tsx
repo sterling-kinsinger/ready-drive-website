@@ -332,19 +332,58 @@ export function OutlineLink({ href, children }: { href: string; children: React.
   );
 }
 
-/** A Buy button. It posts to the server, which opens Shopify checkout. */
+/** The battery platforms the Power Kit's power module comes in. */
+export const BATTERY_PLATFORMS = ["DeWalt 20V", "Milwaukee M18", "Ryobi ONE+ 18V"];
+
+/**
+ * A Buy button. It posts to the server, which opens Shopify checkout.
+ * `batteries` adds a battery-platform picker (Power Kit). `adapter` adds an
+ * "add a Lightning adapter" tick box for older iPhones.
+ */
 export function BuyButton({
   handle,
   label,
   primary = false,
+  batteries,
+  adapter = false,
 }: {
   handle: string;
   label: string;
   primary?: boolean;
+  batteries?: string[];
+  adapter?: boolean;
 }) {
+  const id = `${handle}-${label.replace(/\W+/g, "-").toLowerCase()}`;
   return (
-    <form action={buyNow}>
+    <form action={buyNow} className="flex flex-col gap-3">
       <input type="hidden" name="handle" value={handle} />
+      {batteries && (
+        <label htmlFor={`${id}-battery`} className="flex flex-col gap-1.5">
+          <span className="spec-s text-ink-subtle">Your battery platform</span>
+          <select
+            id={`${id}-battery`}
+            name="battery"
+            required
+            defaultValue=""
+            className="w-full cursor-pointer rounded-sm border-[1.5px] border-line-strong bg-surface-raised px-4 py-3 text-[18px] text-ink hover:border-ink focus:border-accent focus:outline-none"
+          >
+            <option value="" disabled>
+              Choose DeWalt, Milwaukee or Ryobi
+            </option>
+            {batteries.map((b) => (
+              <option key={b} value={b}>
+                {b}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+      {adapter && (
+        <label className="flex cursor-pointer items-start gap-3 text-[16px] leading-[1.5] text-ink-muted">
+          <input type="checkbox" name="adapter" className="mt-1 size-5 shrink-0 accent-[#FFB000]" />
+          <span>Add a Lightning adapter for iPhone 14 and older (price shown at checkout)</span>
+        </label>
+      )}
       <button
         type="submit"
         className={`${buttonBase} w-full cursor-pointer ${

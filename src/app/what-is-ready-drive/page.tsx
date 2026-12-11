@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { BuyButton, Mark, OutlineLink, PrimaryLink, TopoLines } from "~/components/brand";
+import { BATTERY_PLATFORMS, BuyButton, Mark, OutlineLink, PrimaryLink, TopoLines } from "~/components/brand";
 import { SiteFooter, SiteHeader, SkipLink } from "~/components/site-chrome";
 
 /*
@@ -435,7 +435,12 @@ export default function WhatIsReadyDrivePage() {
                     <span className="spec-s text-ink-subtle">{w.model}</span>
                   </div>
                   <span className="text-[18px] text-ink-muted">{w.price}</span>
-                  <BuyButton handle={w.handle} label={w.shop} primary={w.recommended} />
+                  <BuyButton
+                    handle={w.handle}
+                    label={w.shop}
+                    primary={w.recommended}
+                    batteries={w.model === "PK-1" ? BATTERY_PLATFORMS : undefined}
+                  />
                 </div>
               ))}
             </div>
