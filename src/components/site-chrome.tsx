@@ -1,0 +1,82 @@
+import Link from "next/link";
+
+import { LogoWithTagline } from "~/components/brand";
+
+/**
+ * The header and footer every page shares. Links start with "/" so they
+ * work from any page and jump to the right homepage section.
+ */
+export const navLinks = [
+  { href: "/#models", label: "Drives" },
+  { href: "/#compare", label: "Compare" },
+  { href: "/#power-kit", label: "Power Kits" },
+  { href: "/#see-it-work", label: "See It Work" },
+  { href: "/#library", label: "The Library" },
+  { href: "/#our-shop", label: "Our Shop" },
+];
+
+const footerLinks = [{ href: "/what-is-ready-drive", label: "What is Ready Drive?" }, ...navLinks];
+
+export function SkipLink() {
+  return (
+    <a
+      href="#main"
+      className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-accent focus:px-3 focus:py-2 focus:text-on-accent"
+    >
+      Skip to content
+    </a>
+  );
+}
+
+export function SiteHeader() {
+  return (
+    <header className="border-b border-line">
+      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-6 px-4 py-5 md:px-10 lg:px-20 lg:py-6">
+        <Link href="/" aria-label="Ready Drive home">
+          <LogoWithTagline />
+        </Link>
+        <nav aria-label="Main" className="hidden gap-8 text-[18px] text-ink-muted md:flex">
+          {navLinks.map((l) => (
+            <a key={l.href} href={l.href} className="hover:text-ink">
+              {l.label}
+            </a>
+          ))}
+        </nav>
+        <a
+          href="/#models"
+          className="rounded-sm border-[1.5px] border-accent px-[18px] py-2.5 text-base font-bold hover:bg-accent hover:text-on-accent"
+        >
+          Shop
+        </a>
+      </div>
+    </header>
+  );
+}
+
+export function SiteFooter() {
+  return (
+    <footer className="border-t border-line">
+      <div className="mx-auto flex max-w-[1440px] flex-col gap-10 px-4 py-14 md:px-10 lg:flex-row lg:justify-between lg:px-20">
+        <div className="flex flex-col gap-4">
+          <LogoWithTagline size="lg" />
+          <p className="max-w-[360px] text-ink-muted">
+            Knowledge that outlasts the grid. Offline survival libraries, loaded, tested and
+            packed in North Idaho.
+          </p>
+        </div>
+        <nav aria-label="Footer" className="grid grid-cols-2 gap-x-16 gap-y-3 text-ink-muted">
+          {footerLinks.map((l) => (
+            <a key={l.href} href={l.href} className="hover:text-ink">
+              {l.label}
+            </a>
+          ))}
+        </nav>
+      </div>
+      <div className="border-t border-line">
+        <p className="spec-s mx-auto max-w-[1440px] px-4 py-6 text-ink-subtle md:px-10 lg:px-20">
+          © 2026 Ready Drive · Idaho-owned small business
+        </p>
+      </div>
+    </footer>
+  );
+}
